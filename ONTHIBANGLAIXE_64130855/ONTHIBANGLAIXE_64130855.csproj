@@ -1,0 +1,816 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A3462947-E1BA-4809-A133-6B057171D4EA}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ONTHIBANGLAIXE_64130855</RootNamespace>
+    <AssemblyName>ONTHIBANGLAIXE_64130855</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44361</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>packages\EntityFramework.5.0.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting">
+      <HintPath>packages\Microsoft.AspNet.WebApi.Client.5.2.9\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http">
+      <HintPath>packages\Microsoft.AspNet.WebApi.Core.5.2.9\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost">
+      <HintPath>packages\Microsoft.AspNet.WebApi.WebHost.5.2.9\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Areas\Admin\AdminAreaRegistration.cs" />
+    <Compile Include="Areas\Admin\Controllers\AboutController.cs" />
+    <Compile Include="Areas\Admin\Controllers\CauHoiController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ChuDeController.cs" />
+    <Compile Include="Areas\Admin\Controllers\DeThiController.cs" />
+    <Compile Include="Areas\Admin\Controllers\LichSuThiController.cs" />
+    <Compile Include="Areas\Admin\Controllers\LuaChonController.cs" />
+    <Compile Include="Areas\Admin\Controllers\NguoiDungController.cs" />
+    <Compile Include="Areas\User\Controllers\AboutController.cs" />
+    <Compile Include="Areas\User\Controllers\LichSuThiController.cs" />
+    <Compile Include="Areas\User\Controllers\OnTapChuDeController.cs" />
+    <Compile Include="Areas\User\Controllers\PhanTichController.cs" />
+    <Compile Include="Areas\User\Controllers\ProfileController.cs" />
+    <Compile Include="Areas\User\Controllers\ThiThuController.cs" />
+    <Compile Include="Areas\User\Controllers\ThiThu_BController.cs" />
+    <Compile Include="Areas\User\UserAreaRegistration.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\OnTapChuDeController.cs" />
+    <Compile Include="Controllers\ThiThuController.cs" />
+    <Compile Include="Controllers\ThiThu_BController.cs" />
+    <Compile Include="Controllers\TrangChuController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BAI_THI.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CAU_HOI.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CHI_TIET_BAI_THI.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CHU_DE.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GET_250_CAU_A_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GET_600_CAU_B_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GET_CauHoiTheoID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GET_CauHoi_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GET_CAU_HOI_THEO_CHU_DE_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GET_CHI_TIET_BAI_THI_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GET_CHUDE_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GET_DEM_CAU_THEO_CHU_DE_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GET_DE_THI_25_CAU_A_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GET_DE_THI_30_CAU_B_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GET_LICH_SU_USER_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GET_LuaChon_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GET_NguoiDung_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HANG_BANG.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LayCauDiemLiet_A_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LayCauDiemLiet_B_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LayCauDiemLiet_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LayCauHoiTheoChuDe_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LayTatCaCauHoiTheoHang_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LichSuThi.cs" />
+    <Compile Include="Models\LoginViewModel.cs" />
+    <Compile Include="Models\LUA_CHON.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NGUOI_DUNG.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PhanTichDto.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\Phantich.css" />
+    <Content Include="Content\Profile.css" />
+    <Content Include="Content\Usermenu.css" />
+    <Content Include="Content\ADLayout.css" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\GioiThieu.css" />
+    <Content Include="Content\Layout.css" />
+    <Content Include="Content\LichSuThi.css" />
+    <Content Include="Content\ThiThu.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Images\CauHoi\310.png" />
+    <Content Include="Images\CauHoi\482.png" />
+    <Content Include="Images\CauHoi\C227.png" />
+    <Content Include="Images\CauHoi\C228.png" />
+    <Content Include="Images\CauHoi\C229.png" />
+    <Content Include="Images\CauHoi\C230.png" />
+    <Content Include="Images\CauHoi\C231.png" />
+    <Content Include="Images\CauHoi\C286.png" />
+    <Content Include="Images\CauHoi\C287.png" />
+    <Content Include="Images\CauHoi\C288.png" />
+    <Content Include="Images\CauHoi\C289.png" />
+    <Content Include="Images\CauHoi\C290.png" />
+    <Content Include="Images\CauHoi\C295.png" />
+    <Content Include="Images\CauHoi\C296.png" />
+    <Content Include="Images\CauHoi\C297.png" />
+    <Content Include="Images\CauHoi\C298.png" />
+    <Content Include="Images\CauHoi\C299.png" />
+    <Content Include="Images\CauHoi\C300.png" />
+    <Content Include="Images\CauHoi\C301.png" />
+    <Content Include="Images\CauHoi\C302.png" />
+    <Content Include="Images\CauHoi\C303.png" />
+    <Content Include="Images\CauHoi\C304.png" />
+    <Content Include="Images\CauHoi\C305.png" />
+    <Content Include="Images\CauHoi\C306.png" />
+    <Content Include="Images\CauHoi\C307.png" />
+    <Content Include="Images\CauHoi\C308.png" />
+    <Content Include="Images\CauHoi\C309.png" />
+    <Content Include="Images\CauHoi\C311.png" />
+    <Content Include="Images\CauHoi\C312.png" />
+    <Content Include="Images\CauHoi\C313.png" />
+    <Content Include="Images\CauHoi\C314.png" />
+    <Content Include="Images\CauHoi\C315.png" />
+    <Content Include="Images\CauHoi\C316.png" />
+    <Content Include="Images\CauHoi\C317.png" />
+    <Content Include="Images\CauHoi\C318.png" />
+    <Content Include="Images\CauHoi\C319.png" />
+    <Content Include="Images\CauHoi\C320.png" />
+    <Content Include="Images\CauHoi\C321.png" />
+    <Content Include="Images\CauHoi\C322.png" />
+    <Content Include="Images\CauHoi\C323.png" />
+    <Content Include="Images\CauHoi\C324.png" />
+    <Content Include="Images\CauHoi\C325.png" />
+    <Content Include="Images\CauHoi\C326.png" />
+    <Content Include="Images\CauHoi\C327.png" />
+    <Content Include="Images\CauHoi\C328.png" />
+    <Content Include="Images\CauHoi\C329.png" />
+    <Content Include="Images\CauHoi\C330.png" />
+    <Content Include="Images\CauHoi\C331.png" />
+    <Content Include="Images\CauHoi\C332.png" />
+    <Content Include="Images\CauHoi\C333.png" />
+    <Content Include="Images\CauHoi\C334.png" />
+    <Content Include="Images\CauHoi\C335.png" />
+    <Content Include="Images\CauHoi\C336.png" />
+    <Content Include="Images\CauHoi\C337.png" />
+    <Content Include="Images\CauHoi\C338.png" />
+    <Content Include="Images\CauHoi\C339.png" />
+    <Content Include="Images\CauHoi\C340.png" />
+    <Content Include="Images\CauHoi\C341.png" />
+    <Content Include="Images\CauHoi\C342.png" />
+    <Content Include="Images\CauHoi\C343.png" />
+    <Content Include="Images\CauHoi\C344.png" />
+    <Content Include="Images\CauHoi\C345.png" />
+    <Content Include="Images\CauHoi\C346.png" />
+    <Content Include="Images\CauHoi\C347.png" />
+    <Content Include="Images\CauHoi\C348.png" />
+    <Content Include="Images\CauHoi\C349.png" />
+    <Content Include="Images\CauHoi\C350.png" />
+    <Content Include="Images\CauHoi\C351.png" />
+    <Content Include="Images\CauHoi\C352.png" />
+    <Content Include="Images\CauHoi\C353.png" />
+    <Content Include="Images\CauHoi\C354.png" />
+    <Content Include="Images\CauHoi\C355.png" />
+    <Content Include="Images\CauHoi\C356.png" />
+    <Content Include="Images\CauHoi\C357.png" />
+    <Content Include="Images\CauHoi\C358.png" />
+    <Content Include="Images\CauHoi\C359.png" />
+    <Content Include="Images\CauHoi\C36.png" />
+    <Content Include="Images\CauHoi\C360.png" />
+    <Content Include="Images\CauHoi\C361.png" />
+    <Content Include="Images\CauHoi\C362.png" />
+    <Content Include="Images\CauHoi\C363.png" />
+    <Content Include="Images\CauHoi\C364.png" />
+    <Content Include="Images\CauHoi\C365.png" />
+    <Content Include="Images\CauHoi\C366.png" />
+    <Content Include="Images\CauHoi\C367.png" />
+    <Content Include="Images\CauHoi\C368.png" />
+    <Content Include="Images\CauHoi\C369.png" />
+    <Content Include="Images\CauHoi\C37.png" />
+    <Content Include="Images\CauHoi\C370.png" />
+    <Content Include="Images\CauHoi\C371.png" />
+    <Content Include="Images\CauHoi\C372.png" />
+    <Content Include="Images\CauHoi\C373.png" />
+    <Content Include="Images\CauHoi\C374.png" />
+    <Content Include="Images\CauHoi\C375.png" />
+    <Content Include="Images\CauHoi\C376.png" />
+    <Content Include="Images\CauHoi\C377.png" />
+    <Content Include="Images\CauHoi\C378.png" />
+    <Content Include="Images\CauHoi\C379.png" />
+    <Content Include="Images\CauHoi\C380.png" />
+    <Content Include="Images\CauHoi\C381.png" />
+    <Content Include="Images\CauHoi\C382.png" />
+    <Content Include="Images\CauHoi\C383.png" />
+    <Content Include="Images\CauHoi\C384.png" />
+    <Content Include="Images\CauHoi\C385.png" />
+    <Content Include="Images\CauHoi\C386.png" />
+    <Content Include="Images\CauHoi\C387.png" />
+    <Content Include="Images\CauHoi\C388.png" />
+    <Content Include="Images\CauHoi\C389.png" />
+    <Content Include="Images\CauHoi\C390.png" />
+    <Content Include="Images\CauHoi\C391.png" />
+    <Content Include="Images\CauHoi\C392.png" />
+    <Content Include="Images\CauHoi\C393.png" />
+    <Content Include="Images\CauHoi\C394.png" />
+    <Content Include="Images\CauHoi\C395.png" />
+    <Content Include="Images\CauHoi\C396.png" />
+    <Content Include="Images\CauHoi\C397.png" />
+    <Content Include="Images\CauHoi\C398.png" />
+    <Content Include="Images\CauHoi\C399.png" />
+    <Content Include="Images\CauHoi\C400.png" />
+    <Content Include="Images\CauHoi\C401.png" />
+    <Content Include="Images\CauHoi\C402.png" />
+    <Content Include="Images\CauHoi\C403.png" />
+    <Content Include="Images\CauHoi\C404.png" />
+    <Content Include="Images\CauHoi\C405.png" />
+    <Content Include="Images\CauHoi\C406.png" />
+    <Content Include="Images\CauHoi\C407.png" />
+    <Content Include="Images\CauHoi\C408.png" />
+    <Content Include="Images\CauHoi\C409.png" />
+    <Content Include="Images\CauHoi\C410.png" />
+    <Content Include="Images\CauHoi\C411.png" />
+    <Content Include="Images\CauHoi\C412.png" />
+    <Content Include="Images\CauHoi\C413.png" />
+    <Content Include="Images\CauHoi\C414.png" />
+    <Content Include="Images\CauHoi\C415.png" />
+    <Content Include="Images\CauHoi\C416.png" />
+    <Content Include="Images\CauHoi\C417.png" />
+    <Content Include="Images\CauHoi\C418.png" />
+    <Content Include="Images\CauHoi\C419.png" />
+    <Content Include="Images\CauHoi\C420.png" />
+    <Content Include="Images\CauHoi\C421.png" />
+    <Content Include="Images\CauHoi\C422.png" />
+    <Content Include="Images\CauHoi\C423.png" />
+    <Content Include="Images\CauHoi\C424.png" />
+    <Content Include="Images\CauHoi\C425.png" />
+    <Content Include="Images\CauHoi\C426.png" />
+    <Content Include="Images\CauHoi\C427.png" />
+    <Content Include="Images\CauHoi\C428.png" />
+    <Content Include="Images\CauHoi\C429.png" />
+    <Content Include="Images\CauHoi\C430.png" />
+    <Content Include="Images\CauHoi\C431.png" />
+    <Content Include="Images\CauHoi\C432.png" />
+    <Content Include="Images\CauHoi\C433.png" />
+    <Content Include="Images\CauHoi\C434.png" />
+    <Content Include="Images\CauHoi\C435.png" />
+    <Content Include="Images\CauHoi\C436.png" />
+    <Content Include="Images\CauHoi\C437.png" />
+    <Content Include="Images\CauHoi\C438.png" />
+    <Content Include="Images\CauHoi\C439.png" />
+    <Content Include="Images\CauHoi\C440.png" />
+    <Content Include="Images\CauHoi\C441.png" />
+    <Content Include="Images\CauHoi\C442.png" />
+    <Content Include="Images\CauHoi\C443.png" />
+    <Content Include="Images\CauHoi\C444.png" />
+    <Content Include="Images\CauHoi\C445.png" />
+    <Content Include="Images\CauHoi\C446.png" />
+    <Content Include="Images\CauHoi\C447.png" />
+    <Content Include="Images\CauHoi\C448.png" />
+    <Content Include="Images\CauHoi\C449.png" />
+    <Content Include="Images\CauHoi\C450.png" />
+    <Content Include="Images\CauHoi\C451.png" />
+    <Content Include="Images\CauHoi\C452.png" />
+    <Content Include="Images\CauHoi\C453.png" />
+    <Content Include="Images\CauHoi\C454.png" />
+    <Content Include="Images\CauHoi\C455.png" />
+    <Content Include="Images\CauHoi\C456.png" />
+    <Content Include="Images\CauHoi\C457.png" />
+    <Content Include="Images\CauHoi\C458.png" />
+    <Content Include="Images\CauHoi\C459.png" />
+    <Content Include="Images\CauHoi\C460.png" />
+    <Content Include="Images\CauHoi\C461.png" />
+    <Content Include="Images\CauHoi\C462.png" />
+    <Content Include="Images\CauHoi\C463.png" />
+    <Content Include="Images\CauHoi\C464.png" />
+    <Content Include="Images\CauHoi\C465.png" />
+    <Content Include="Images\CauHoi\C466.png" />
+    <Content Include="Images\CauHoi\C467.png" />
+    <Content Include="Images\CauHoi\C468.png" />
+    <Content Include="Images\CauHoi\C469.png" />
+    <Content Include="Images\CauHoi\C470.png" />
+    <Content Include="Images\CauHoi\C471.png" />
+    <Content Include="Images\CauHoi\C472.png" />
+    <Content Include="Images\CauHoi\C473.png" />
+    <Content Include="Images\CauHoi\C474.png" />
+    <Content Include="Images\CauHoi\C475.png" />
+    <Content Include="Images\CauHoi\C476.png" />
+    <Content Include="Images\CauHoi\C477.png" />
+    <Content Include="Images\CauHoi\C478.png" />
+    <Content Include="Images\CauHoi\C479.png" />
+    <Content Include="Images\CauHoi\C480.png" />
+    <Content Include="Images\CauHoi\C481.png" />
+    <Content Include="Images\CauHoi\C482.png" />
+    <Content Include="Images\CauHoi\C483.png" />
+    <Content Include="Images\CauHoi\C484.png" />
+    <Content Include="Images\CauHoi\C485.png" />
+    <Content Include="Images\CauHoi\C486.png" />
+    <Content Include="Images\CauHoi\C487.png" />
+    <Content Include="Images\CauHoi\C488.png" />
+    <Content Include="Images\CauHoi\C489.png" />
+    <Content Include="Images\CauHoi\C490.png" />
+    <Content Include="Images\CauHoi\C491.png" />
+    <Content Include="Images\CauHoi\C492.png" />
+    <Content Include="Images\CauHoi\C493.png" />
+    <Content Include="Images\CauHoi\C494.png" />
+    <Content Include="Images\CauHoi\C495.png" />
+    <Content Include="Images\CauHoi\C496.png" />
+    <Content Include="Images\CauHoi\C497.png" />
+    <Content Include="Images\CauHoi\C498.png" />
+    <Content Include="Images\CauHoi\C499.png" />
+    <Content Include="Images\CauHoi\C500.png" />
+    <Content Include="Images\CauHoi\C501.png" />
+    <Content Include="Images\CauHoi\C502.png" />
+    <Content Include="Images\CauHoi\C503.png" />
+    <Content Include="Images\CauHoi\C504.png" />
+    <Content Include="Images\CauHoi\C505.png" />
+    <Content Include="Images\CauHoi\C506.png" />
+    <Content Include="Images\CauHoi\C507.png" />
+    <Content Include="Images\CauHoi\C508.png" />
+    <Content Include="Images\CauHoi\C509.png" />
+    <Content Include="Images\CauHoi\C510.png" />
+    <Content Include="Images\CauHoi\C511.png" />
+    <Content Include="Images\CauHoi\C512.png" />
+    <Content Include="Images\CauHoi\C513.png" />
+    <Content Include="Images\CauHoi\C514.png" />
+    <Content Include="Images\CauHoi\C515.png" />
+    <Content Include="Images\CauHoi\C516.png" />
+    <Content Include="Images\CauHoi\C517.png" />
+    <Content Include="Images\CauHoi\C518.png" />
+    <Content Include="Images\CauHoi\C519.png" />
+    <Content Include="Images\CauHoi\C520.png" />
+    <Content Include="Images\CauHoi\C521.png" />
+    <Content Include="Images\CauHoi\C522.png" />
+    <Content Include="Images\CauHoi\C523.png" />
+    <Content Include="Images\CauHoi\C524.png" />
+    <Content Include="Images\CauHoi\C525.png" />
+    <Content Include="Images\CauHoi\C526.png" />
+    <Content Include="Images\CauHoi\C527.png" />
+    <Content Include="Images\CauHoi\C528.png" />
+    <Content Include="Images\CauHoi\C529.png" />
+    <Content Include="Images\CauHoi\C530.png" />
+    <Content Include="Images\CauHoi\C531.png" />
+    <Content Include="Images\CauHoi\C532.png" />
+    <Content Include="Images\CauHoi\C533.png" />
+    <Content Include="Images\CauHoi\C534.png" />
+    <Content Include="Images\CauHoi\C535.png" />
+    <Content Include="Images\CauHoi\C536.png" />
+    <Content Include="Images\CauHoi\C537.png" />
+    <Content Include="Images\CauHoi\C538.png" />
+    <Content Include="Images\CauHoi\C539.png" />
+    <Content Include="Images\CauHoi\C540.png" />
+    <Content Include="Images\CauHoi\C541.png" />
+    <Content Include="Images\CauHoi\C542.png" />
+    <Content Include="Images\CauHoi\C543.png" />
+    <Content Include="Images\CauHoi\C544.png" />
+    <Content Include="Images\CauHoi\C545.png" />
+    <Content Include="Images\CauHoi\C546.png" />
+    <Content Include="Images\CauHoi\C547.png" />
+    <Content Include="Images\CauHoi\C548.png" />
+    <Content Include="Images\CauHoi\C549.png" />
+    <Content Include="Images\CauHoi\C550.png" />
+    <Content Include="Images\CauHoi\C551.png" />
+    <Content Include="Images\CauHoi\C552.png" />
+    <Content Include="Images\CauHoi\C553.png" />
+    <Content Include="Images\CauHoi\C554.png" />
+    <Content Include="Images\CauHoi\C555.png" />
+    <Content Include="Images\CauHoi\C556.png" />
+    <Content Include="Images\CauHoi\C557.png" />
+    <Content Include="Images\CauHoi\C558.png" />
+    <Content Include="Images\CauHoi\C559.png" />
+    <Content Include="Images\CauHoi\C560.png" />
+    <Content Include="Images\CauHoi\C561.png" />
+    <Content Include="Images\CauHoi\C562.png" />
+    <Content Include="Images\CauHoi\C563.png" />
+    <Content Include="Images\CauHoi\C564.png" />
+    <Content Include="Images\CauHoi\C565.png" />
+    <Content Include="Images\CauHoi\C566.png" />
+    <Content Include="Images\CauHoi\C567.png" />
+    <Content Include="Images\CauHoi\C568.png" />
+    <Content Include="Images\CauHoi\C569.png" />
+    <Content Include="Images\CauHoi\C570.png" />
+    <Content Include="Images\CauHoi\C571.png" />
+    <Content Include="Images\CauHoi\C572.png" />
+    <Content Include="Images\CauHoi\C573.png" />
+    <Content Include="Images\CauHoi\C574.png" />
+    <Content Include="Images\CauHoi\C575.png" />
+    <Content Include="Images\CauHoi\C576.png" />
+    <Content Include="Images\CauHoi\C577.png" />
+    <Content Include="Images\CauHoi\C578.png" />
+    <Content Include="Images\CauHoi\C579.png" />
+    <Content Include="Images\CauHoi\C580.png" />
+    <Content Include="Images\CauHoi\C581.png" />
+    <Content Include="Images\CauHoi\C582.png" />
+    <Content Include="Images\CauHoi\C583.png" />
+    <Content Include="Images\CauHoi\C584.png" />
+    <Content Include="Images\CauHoi\C585.png" />
+    <Content Include="Images\CauHoi\C586.png" />
+    <Content Include="Images\CauHoi\C587.png" />
+    <Content Include="Images\CauHoi\C588.png" />
+    <Content Include="Images\CauHoi\C589.png" />
+    <Content Include="Images\CauHoi\C590.png" />
+    <Content Include="Images\CauHoi\C591.png" />
+    <Content Include="Images\CauHoi\C592.png" />
+    <Content Include="Images\CauHoi\C593.png" />
+    <Content Include="Images\CauHoi\C594.png" />
+    <Content Include="Images\CauHoi\C595.png" />
+    <Content Include="Images\CauHoi\C596.png" />
+    <Content Include="Images\CauHoi\C597.png" />
+    <Content Include="Images\CauHoi\C598.png" />
+    <Content Include="Images\CauHoi\C599.png" />
+    <Content Include="Images\CauHoi\C600.png" />
+    <Content Include="Images\Logo.png" />
+    <Content Include="Models\Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </Content>
+    <Content Include="Scripts\B_ThiThuBatdau_Guest.js" />
+    <Content Include="Scripts\B_ThiThuBatdau_User.js" />
+    <Content Include="Scripts\Profile.js" />
+    <Content Include="Scripts\ThiThuBatDau_Guest.js" />
+    <Content Include="Scripts\ThiThuIndex_Guest.js" />
+    <Content Include="Scripts\ThiThuKetQua_User.js" />
+    <Content Include="Scripts\ThiThuIndex_User.js" />
+    <Content Include="Scripts\ThiThuBatDau_User.js" />
+    <Content Include="Scripts\OnTapChuDeLamBai_User.js" />
+    <Content Include="Scripts\OnTapChuDe_User.js" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Areas\Admin\Views\web.config" />
+    <Content Include="Areas\Admin\Views\About\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\NguoiDung\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\NguoiDung\ADD.cshtml" />
+    <Content Include="Areas\Admin\Views\NguoiDung\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\NguoiDung\Delete.cshtml" />
+    <Content Include="Scripts\Button.js" />
+    <Content Include="Scripts\B_ThiThuDiemLiet_Guest.js" />
+    <Content Include="Scripts\B_ThiThuOnTap_Guest.js" />
+    <Content Include="Scripts\B_ThiThuKetQua_Guest.js" />
+    <Content Include="Scripts\ThiThuKetQua_Guest.js" />
+    <Content Include="Scripts\B_ThiThuDiemLiet_User.js" />
+    <Content Include="Scripts\ThiThuDiemLiet_User.js" />
+    <Content Include="Scripts\ThiThuOnTap_Guest.js" />
+    <Content Include="Scripts\ThiThuDiemLiet_Guest.js" />
+    <Content Include="Scripts\B_ThiThuKetQua_User.js" />
+    <Content Include="Scripts\OnTapChuDe_Guest.js" />
+    <Content Include="Scripts\LichSuThiIndex_User.js" />
+    <Content Include="Scripts\B_ThiThuOnTap_User.js" />
+    <Content Include="Scripts\ThiThuOnTap_User.js" />
+    <Content Include="Scripts\OnTap.js" />
+    <Content Include="Scripts\LuaChonModal.js" />
+    <Content Include="Scripts\DeThi.js" />
+    <Content Include="Scripts\NguoiDung.js" />
+    <Content Include="Areas\Admin\Views\ChuDe\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ChuDe\ADD.cshtml" />
+    <Content Include="Areas\Admin\Views\ChuDe\Edit.cshtml" />
+    <Content Include="Scripts\ChuDe.js" />
+    <Content Include="Areas\Admin\Views\ChuDe\Delete.cshtml" />
+    <Content Include="Areas\Admin\Views\CauHoi\Index.cshtml" />
+    <Content Include="Scripts\CauHoi.js" />
+    <Content Include="Areas\Admin\Views\CauHoi\ADD.cshtml" />
+    <Content Include="Areas\Admin\Views\CauHoi\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\CauHoi\Delete.cshtml" />
+    <Content Include="Areas\Admin\Views\CauHoi\Luachon.cshtml" />
+    <Content Include="Areas\Admin\Views\DeThi\Index.cshtml" />
+    <Content Include="Areas\User\Views\web.config" />
+    <Content Include="Areas\User\Views\ThiThu\OnTap.cshtml" />
+    <Content Include="Areas\User\Views\ThiThu\Index.cshtml" />
+    <Content Include="Areas\User\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\User\Views\ThiThu\DiemLiet.cshtml" />
+    <Content Include="Areas\User\Views\ThiThu\BatDau.cshtml" />
+    <Content Include="Areas\User\Views\ThiThu\KetQua.cshtml" />
+    <Content Include="Areas\User\Views\ThiThu_B\OnTap.cshtml" />
+    <Content Include="Areas\User\Views\ThiThu_B\BatDau.cshtml" />
+    <Content Include="Areas\User\Views\ThiThu_B\DiemLiet.cshtml" />
+    <Content Include="Areas\User\Views\ThiThu_B\KetQua.cshtml" />
+    <Content Include="Areas\User\Views\About\Meolythuyet.cshtml" />
+    <Content Include="Areas\User\Views\About\Hotro.cshtml" />
+    <Content Include="Areas\User\Views\OnTapChuDe\Index.cshtml" />
+    <Content Include="Areas\User\Views\OnTapChuDe\LamBai.cshtml" />
+    <Content Include="Areas\User\Views\LichSuThi\Index.cshtml" />
+    <Content Include="Areas\User\Views\LichSuThi\ChiTiet.cshtml" />
+    <EntityDeploy Include="Models\Model1.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model1.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\Model1.edmx.diagram">
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Content>
+    <Content Include="Areas\User\Views\PhanTich\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\LichSuThi\Index.cshtml" />
+    <Content Include="Areas\User\Views\Profile\Index.cshtml" />
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\_AdminLayout.cshtml" />
+    <Content Include="Views\TrangChu\Index.cshtml" />
+    <Content Include="Views\TrangChu\DieuKhoan.cshtml" />
+    <Content Include="Views\TrangChu\BaoMat.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\Account\ForgotPassword.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\ThiThu\Index.cshtml" />
+    <Content Include="Views\ThiThu\OnTap.cshtml" />
+    <Content Include="Views\ThiThu\DiemLiet.cshtml" />
+    <Content Include="Views\ThiThu\BatDau.cshtml" />
+    <Content Include="Views\ThiThu\KetQua.cshtml" />
+    <Content Include="Views\ThiThu_B\OnTap.cshtml" />
+    <Content Include="Views\ThiThu_B\DiemLiet.cshtml" />
+    <Content Include="Views\ThiThu_B\BatDau.cshtml" />
+    <Content Include="Views\ThiThu_B\KetQua.cshtml" />
+    <Content Include="Views\OnTapChuDe\Index.cshtml" />
+    <Content Include="Views\OnTapChuDe\LamBai.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Areas\Admin\Data\" />
+    <Folder Include="Areas\User\Data\" />
+    <Folder Include="Areas\User\Views\Profiles\" />
+    <Folder Include="Areas\User\Views\Shared\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>60486</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44361/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

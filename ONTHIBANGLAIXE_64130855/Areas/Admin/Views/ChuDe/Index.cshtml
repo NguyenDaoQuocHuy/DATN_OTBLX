@@ -1,0 +1,104 @@
+﻿@using ONTHIBANGLAIXE_64130855.Models;
+@{
+    ViewBag.Title = "Chủ đề";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+@model List<CHU_DE>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div style="
+    background: linear-gradient(135deg, #e8f4fd 0%, #c8e6f8 50%, #a8d4f0 100%);
+    border-radius:16px;
+    padding:28px;">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-1" style="color:#1c1c1e;">Chủ đề</h4>
+            <span style="color:#8e8e93; font-size:14px;">@Model.Count chủ đề trong hệ thống</span>
+        </div>
+        <a href="@Url.Action("ADD", "ChuDe")"
+           class="btn fw-semibold"
+           style="background:#1c1c1e; color:white; border-radius:10px; padding:8px 20px; font-size:14px;">
+            Thêm chủ đề
+        </a>
+    </div>
+
+    <!-- Filter -->
+    <form method="get" class="d-flex align-items-center gap-2 mb-4">
+        <input type="text" name="maChuDe" placeholder="Nhập mã chủ đề..."
+               style="border-radius:10px; border:1px solid #e0e0e0; font-size:14px;
+                      padding:7px 14px; background:white; outline:none; width:220px;" />
+        <button type="submit" class="btn"
+                style="background:white; border:1px solid #e0e0e0; border-radius:10px;
+                       font-size:14px; padding:7px 16px; color:#1c1c1e;">
+            Lọc
+        </button>
+    </form>
+
+    <!-- Table -->
+    <div style="background:white; border-radius:12px; border:1px solid #ebebeb; overflow:hidden;">
+        <table class="table mb-0" style="font-size:14px;">
+            <thead>
+                <tr style="background: linear-gradient(135deg, #1a3a5c, #2e86ab);">
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Mã</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Tên chủ đề</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Mô tả</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Mã hạng</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Hành động</th>
+                </tr>
+            </thead>
+            <tbody id="chuDeTable">
+                @foreach (var item in Model)
+                {
+                    <tr style="border-bottom:1px solid #f2f2f2; transition:background 0.15s;"
+                        onmouseover="this.style.background='#fafafa'"
+                        onmouseout="this.style.background='white'">
+                        <td style="padding:13px 16px; border:none; color:#8e8e93;">@item.MaChuDe</td>
+                        <td style="padding:13px 16px; border:none; font-weight:500; color:#1c1c1e;">@item.TenChuDe</td>
+                        <td style="padding:13px 16px; border:none; color:#3a3a3c;">@item.MoTa</td>
+                        <td style="padding:13px 16px; border:none; color:#3a3a3c;">@item.MaHang</td>
+                        <td style="padding:13px 16px; border:none;">
+                            <a href="@Url.Action("Edit", new { id = item.MaChuDe })"
+                               class="btn btn-sm me-1"
+                               style="background:#f5f5f5; color:#1c1c1e; border-radius:8px;
+                                      font-size:13px; padding:4px 12px; border:none;">
+                                Sửa
+                            </a>
+                            <a href="@Url.Action("Delete", new { id = item.MaChuDe })"
+                               class="btn btn-sm"
+                               style="background:#fff1f0; color:#cf1322; border-radius:8px;
+                                      font-size:13px; padding:4px 12px; border:none;"
+                               onclick="return confirm('Bạn có chắc muốn xoá không?');">
+                                Xoá
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <!-- Pagination -->
+    <div class="d-flex justify-content-center align-items-center gap-3 mt-4">
+        <button id="prevBtn" class="btn btn-sm"
+                style="background:white; border:1px solid #e0e0e0; border-radius:8px;
+                 color:#1c1c1e; padding:6px 16px; font-size:14px;">
+            ← Trước
+        </button>
+        <span id="pageInfo" style="color:#8e8e93; font-size:14px;"></span>
+        <button id="nextBtn" class="btn btn-sm"
+                style="background:white; border:1px solid #e0e0e0; border-radius:8px;
+                 color:#1c1c1e; padding:6px 16px; font-size:14px;">
+            Tiếp →
+        </button>
+    </div>
+</div>
+
+<script src="~/Scripts/ChuDe.js"></script>

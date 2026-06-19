@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - HocLaiXe</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/Content/Layout.css" />
+    <link rel="stylesheet" href="~/Content/Usermenu.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    @{
+        string hoTenLayout = (Session["ho_ten"] ?? "U").ToString();
+        string chuCaiLayout = hoTenLayout.Trim().Length > 0 ? hoTenLayout.Trim().Substring(0, 1).ToUpper() : "U";
+        string emailLayout = (Session["email"] ?? "").ToString();
+        bool daDangNhap = (Session["user_id"] != null);
+    }
+
+    <nav class="navbar navbar-expand-sm navbar-light ">
+        <div class="container">
+            <a class="navbar-brand mt-2" href="@Url.Action("Index","TrangChu", new { area = "" })">
+                <img src="@Url.Content("~/Images/Logo.png")"
+                     alt="HocLaiXe"
+                     style="height:60px;width:auto;" />
+                <span class="text-dark">HocLaiXe</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+                    <li class="nav-item">
+                        @Html.ActionLink("Giới thiệu", "Index", "TrangChu", new { area = "" }, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @if (!daDangNhap)
+                        {
+                            @Html.ActionLink("🎯 Thi Thử & Ôn Tập", "Index", "ThiThu", new { area = "" }, new { @class = "nav-link" })
+                        }
+                        else
+                        {
+                            @Html.ActionLink("🎯 Thi Thử & Ôn Tập", "Index", "ThiThu", new { area = "User" }, new { @class = "nav-link" })
+                        }
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("💡Mẹo thi lý thuyết", "Meolythuyet", "About", new { area = "User" }, new { @class = "nav-link" })
+                    </li>
+
+                    @if (daDangNhap)
+                    {
+                        <li class="nav-item">
+                            @Html.ActionLink("📊 Phân tích học tập", "Index", "PhanTich", new { area = "User" }, new { @class = "nav-link" })
+                        </li>
+                    }
+
+                    <li class="nav-item">
+                        @Html.ActionLink("Hỗ trợ", "Hotro", "About", new { area = "User" }, new { @class = "nav-link" })
+                    </li>
+                </ul>
+
+                <div class="d-flex gap-2 align-items-center">
+                    @if (!daDangNhap)
+                    {
+                        <a class="btn-dang-nhap" href="@Url.Action("Login", "Account", new { area = "" })">Đăng Nhập</a>
+                    }
+                    else
+                    {
+                        <div class="user-menu">
+                            <button type="button" class="user-menu-btn" onclick="toggleUserMenu(event)">
+                                <div class="user-avatar">@chuCaiLayout</div>
+                                <span class="user-greeting">Xin chào, <strong>@hoTenLayout</strong></span>
+                                <i class="fas fa-chevron-down user-arrow"></i>
+                            </button>
+                            <div class="user-dropdown">
+                                <div class="user-info-block">
+                                    <div class="user-avatar-big">@chuCaiLayout</div>
+                                    <div class="user-info-text">
+                                        <div class="user-name">@hoTenLayout</div>
+                                        <div class="user-email">@emailLayout</div>
+                                    </div>
+                                </div>
+                                <div class="user-divider"></div>
+                                <a href="@Url.Action("Index", "Profile", new { area = "User" })" class="user-dropdown-item">
+                                    <i class="fas fa-user"></i> Thông tin tài khoản
+                                </a>
+                                <div class="user-divider"></div>
+                                <a href="@Url.Action("Logout", "Account", new { area = "" })" class="user-dropdown-item user-dropdown-logout">
+                                    <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                                </a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        @RenderBody()
+    </main>
+
+    <footer class="mt-5 border-top">
+        <div class="bg-white">
+            <div class="container py-4">
+                <div class="row g-4">
+                    <div class="col-md-5">
+                        <h6 class="text-uppercase fw-bold mb-3 text-dark fs-3">Về trang web</h6>
+                        <p class="mb-0 text-secondary">
+                            Trang web này cung cấp tài liệu ôn thi lái xe với tốc độ nhanh và đáp án chính xác.
+                        </p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <h6 class="text-uppercase fw-bold mb-3 text-dark">Mẹo làm bài</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                <a class="link-primary text-decoration-none" href="@Url.Action("Meolythuyet","About", new { area = "User" })">
+                                    Mẹo thi lý thuyết
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col-md-3">
+                        <h6 class="text-uppercase fw-bold mb-3 text-dark">Liên kết</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                <a class="link-primary text-decoration-none" href="@Url.Action("DieuKhoan","TrangChu", new { area = "" })">
+                                    Điều khoản sử dụng
+                                </a>
+                            </li>
+                            <li>
+                                <a class="link-primary text-decoration-none" href="@Url.Action("BaoMat","TrangChu", new { area = "" })">
+                                    Chính sách bảo mật
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-dark text-white">
+            <div class="container py-3 text-center small">
+                © @DateTime.Now.Year HocLaiXe. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+    <script>
+        function toggleUserMenu(event) {
+            event.stopPropagation();
+            var menu = document.querySelector('.user-menu');
+            if (menu) {
+                menu.classList.toggle('open');
+            }
+        }
+
+        document.addEventListener('click', function (e) {
+            var menu = document.querySelector('.user-menu');
+            if (menu && !menu.contains(e.target)) {
+                menu.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

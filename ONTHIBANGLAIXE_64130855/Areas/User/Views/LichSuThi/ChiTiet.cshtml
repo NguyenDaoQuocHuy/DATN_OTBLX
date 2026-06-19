@@ -1,0 +1,379 @@
+﻿@{
+    ViewBag.Title = "Chi tiết bài thi";
+
+    var maBaiThi = ViewBag.MaBaiThi ?? 0;
+    var tenHang = ViewBag.TenHang as string ?? "--";
+    var thoiDiemBatDau = ViewBag.ThoiDiemBatDau as DateTime?;
+    var tongSoCau = (int)(ViewBag.TongSoCau ?? 0);
+    var soCauDung = (int)(ViewBag.SoCauDung ?? 0);
+    var ketQua = (bool?)ViewBag.KetQua ?? false;
+    var saiCauLiet = (bool?)ViewBag.SaiCauDiemLiet ?? false;
+    var thoiLuong = (int)(ViewBag.ThoiLuong ?? 0);
+
+    // Format thời gian
+    var phut = thoiLuong / 60;
+    var giay = thoiLuong % 60;
+    var thoiLuongStr = phut + " phút " + giay + " giây";
+
+    var ngayThiStr = "--";
+    if (thoiDiemBatDau.HasValue)
+    {
+        ngayThiStr = thoiDiemBatDau.Value.ToString("dd/MM/yyyy HH:mm");
+    }
+}
+
+<div style="max-width:1200px; margin:0 auto; padding:24px 20px;">
+
+    <!-- THANH ĐẦU -->
+    <div style="display:flex; justify-content:space-between; align-items:center;
+                padding:12px 16px; background:white; border:1px solid #e8e8e8;
+                border-radius:8px; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <a href="@Url.Action("Index", "LichSuThi", new { area = "User" })"
+               style="background:white; color:#1c1c1e; padding:6px 12px;
+                      border:1px solid #d4d4d4; border-radius:6px;
+                      text-decoration:none; font-size:12.5px; font-weight:500;">
+                ← Quay lại
+            </a>
+            <span style="font-size:13px; color:#525252;">Bài thi</span>
+            <span style="font-size:13px; font-weight:600; color:#1c1c1e;">#@maBaiThi</span>
+            <span style="font-size:13px; color:#d4d4d4;">·</span>
+            <span style="font-size:13px;">Hạng @tenHang</span>
+            <span style="font-size:13px; color:#d4d4d4;">·</span>
+
+            @if (ketQua)
+            {
+                <span style="font-size:13px; color:#15803d; font-weight:600;">
+                    ● Đậu @soCauDung/@tongSoCau
+                </span>
+            }
+            else if (saiCauLiet)
+            {
+                <span style="font-size:13px; color:#b91c1c; font-weight:600;">
+                    ● Rớt @soCauDung/@tongSoCau (sai liệt)
+                </span>
+            }
+            else
+            {
+                <span style="font-size:13px; color:#b91c1c; font-weight:600;">
+                    ● Rớt @soCauDung/@tongSoCau
+                </span>
+            }
+        </div>
+        <div style="font-size:12.5px; color:#737373;">
+            @ngayThiStr · @thoiLuongStr
+        </div>
+    </div>
+
+    <!-- LAYOUT 2 CỘT -->
+    <div style="display:grid; grid-template-columns:1fr 260px; gap:14px;">
+
+        <!-- ===================== CỘT TRÁI: CHI TIẾT CÂU ===================== -->
+        <div id="khuVucCauHoi"
+             style="background:white; border:1px solid #e8e8e8; border-radius:8px;
+                    padding:22px; min-height:420px;">
+            <div style="text-align:center; padding:60px 0; color:#a3a3a3; font-size:14px;">
+                Đang tải dữ liệu...
+            </div>
+        </div>
+
+
+        <!-- ===================== CỘT PHẢI: SIDEBAR 30 Ô ===================== -->
+        <div style="background:white; border:1px solid #e8e8e8; border-radius:8px;
+                    padding:14px; height:fit-content; position:sticky; top:14px;">
+
+            <p style="font-size:12.5px; font-weight:600; margin:0 0 10px; color:#1c1c1e;">
+                <span id="tongCauSidebar">@tongSoCau</span> câu trong bài thi
+            </p>
+
+            <!-- Chú thích -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px;
+                        font-size:10.5px; color:#737373; margin-bottom:12px;">
+                <div style="display:flex; align-items:center; gap:5px;">
+                    <span style="width:10px; height:10px; border-radius:2px; background:#1677ff;"></span>
+                    Đang xem
+                </div>
+                <div style="display:flex; align-items:center; gap:5px;">
+                    <span style="width:10px; height:10px; border-radius:2px; background:#f0fdf4; border:1px solid #15803d;"></span>
+                    Đúng
+                </div>
+                <div style="display:flex; align-items:center; gap:5px;">
+                    <span style="width:10px; height:10px; border-radius:2px; background:#fef2f2; border:1px solid #b91c1c;"></span>
+                    Sai
+                </div>
+                <div style="display:flex; align-items:center; gap:5px;">
+                    <span style="width:10px; height:10px; border-radius:2px; background:#fef9c3; border:1px solid #a16207;"></span>
+                    Điểm liệt
+                </div>
+            </div>
+
+            <!-- Grid câu hỏi -->
+            <div id="gridCau" style="display:grid; grid-template-columns:repeat(6, 1fr); gap:4px;">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Thống kê dưới -->
+            <div id="thongKeSidebar"
+                 style="margin-top:14px; padding-top:12px; border-top:1px solid #f0f0f0;
+                        font-size:12px; color:#525252; line-height:1.8;">
+                <div>Đúng: <strong id="soDung" style="color:#15803d;">0</strong> câu</div>
+                <div>Sai: <strong id="soSai" style="color:#b91c1c;">0</strong> câu</div>
+                <div>Liệt: <strong id="soLiet" style="color:#a16207;">0</strong> câu</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+    // ============================================================
+    //  STATE
+    // ============================================================
+    var DANH_SACH_CAU = [];    // toàn bộ câu hỏi
+    var CAU_DANG_XEM = 0;      // index đang xem (0-29)
+
+    var MA_BAI_THI = @maBaiThi;
+
+    // ============================================================
+    //  HELPERS
+    // ============================================================
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    // ============================================================
+    //  LOAD DỮ LIỆU
+    // ============================================================
+    document.addEventListener("DOMContentLoaded", function () {
+        loadChiTiet();
+    });
+
+    function loadChiTiet() {
+        fetch("/User/LichSuThi/LayChiTiet?maBaiThi=" + MA_BAI_THI)
+            .then(function (res) { return res.json(); })
+            .then(function (resp) {
+                if (!resp.success) {
+                    showError(resp.message || "Không lấy được dữ liệu");
+                    return;
+                }
+
+                DANH_SACH_CAU = resp.data || [];
+
+                if (DANH_SACH_CAU.length === 0) {
+                    showError("Bài thi này chưa có chi tiết");
+                    return;
+                }
+
+                renderSidebar();
+                renderCauHoi(0);
+                tinhThongKe();
+            })
+            .catch(function () { showError("Lỗi kết nối"); });
+    }
+
+    function showError(msg) {
+        document.getElementById("khuVucCauHoi").innerHTML =
+            '<div style="text-align:center; padding:60px 0; color:#b91c1c; font-size:14px;">'
+            + escapeHtml(msg) + '</div>';
+    }
+
+    // ============================================================
+    //  RENDER SIDEBAR (lưới câu)
+    // ============================================================
+    function renderSidebar() {
+        var grid = document.getElementById("gridCau");
+        var html = "";
+
+        DANH_SACH_CAU.forEach(function (ct, idx) {
+            var stt = idx + 1;
+            var style = "";
+
+            if (idx === CAU_DANG_XEM) {
+                // Đang xem
+                style = "background:#1677ff; color:white; border:none; font-weight:700;";
+            }
+            else if (ct.LaCauDiemLiet === true) {
+                // Câu điểm liệt (vàng)
+                style = "background:#fef9c3; color:#a16207; border:1px solid #a16207; font-weight:600;";
+            }
+            else if (ct.DungHaySai === true) {
+                // Đúng (xanh)
+                style = "background:#f0fdf4; color:#15803d; border:1px solid #15803d; font-weight:600;";
+            }
+            else if (ct.DungHaySai === false) {
+                // Sai (đỏ)
+                style = "background:#fef2f2; color:#b91c1c; border:1px solid #b91c1c; font-weight:600;";
+            }
+            else {
+                // Chưa làm
+                style = "background:white; color:#a3a3a3; border:1px solid #e8e8e8; font-weight:500;";
+            }
+
+            html += '<span onclick="chonCau(' + idx + ')" '
+                  + 'style="aspect-ratio:1; border-radius:4px; '
+                  + 'display:flex; align-items:center; justify-content:center; '
+                  + 'font-size:11px; cursor:pointer; ' + style + '">'
+                  + stt + '</span>';
+        });
+
+        grid.innerHTML = html;
+    }
+
+    function chonCau(idx) {
+        CAU_DANG_XEM = idx;
+        renderSidebar();
+        renderCauHoi(idx);
+    }
+
+    // ============================================================
+    //  RENDER CÂU HỎI BÊN TRÁI
+    // ============================================================
+    function renderCauHoi(idx) {
+        var ct = DANH_SACH_CAU[idx];
+        if (!ct) return;
+
+        var stt = idx + 1;
+
+        // Avatar tròn + màu theo trạng thái
+        var avatarStyle = "background:#fafafa; color:#737373;";
+        var trangThaiHtml = "";
+
+        if (ct.LaCauDiemLiet === true) {
+            avatarStyle = "background:#fef9c3; color:#a16207;";
+            trangThaiHtml = '<span style="font-size:11px; color:#a16207; background:#fef9c3; '
+                          + 'padding:2px 8px; border-radius:4px; font-weight:500;">Điểm liệt</span>';
+        }
+
+        var ketQuaHtml = "";
+        if (ct.DungHaySai === true) {
+            ketQuaHtml = '<span style="font-size:12px; color:#15803d; font-weight:500;">● Đúng</span>';
+            avatarStyle = "background:#dcfce7; color:#15803d;";
+        } else if (ct.DungHaySai === false) {
+            ketQuaHtml = '<span style="font-size:12px; color:#b91c1c; font-weight:500;">● Sai</span>';
+            avatarStyle = "background:#fef2f2; color:#b91c1c;";
+        } else {
+            ketQuaHtml = '<span style="font-size:12px; color:#737373; font-weight:500;">○ Chưa trả lời</span>';
+        }
+
+        // Header
+        var headerHtml =
+            '<div style="display:flex; justify-content:space-between; align-items:center; '
+            + 'margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid #f0f0f0;">'
+            + '  <div style="display:flex; align-items:center; gap:12px;">'
+            + '    <span style="width:32px; height:32px; border-radius:50%; '
+            + 'display:flex; align-items:center; justify-content:center; '
+            + 'font-size:13px; font-weight:600; ' + avatarStyle + '">' + stt + '</span>'
+            + '    <div>'
+            + '      <p style="font-size:13px; font-weight:600; margin:0; color:#1c1c1e;">Câu ' + stt + ' / ' + DANH_SACH_CAU.length + '</p>';
+
+        if (ct.MaChuDe && ct.TenChuDe) {
+            headerHtml += '<p style="font-size:11.5px; color:#737373; margin:2px 0 0;">Chương ' + ct.MaChuDe + ' · ' + escapeHtml(ct.TenChuDe) + '</p>';
+        }
+
+        headerHtml += '    </div>'
+            + '  </div>'
+            + '  <div style="display:flex; gap:8px; align-items:center;">'
+            + trangThaiHtml + ketQuaHtml
+            + '  </div>'
+            + '</div>';
+
+        // Nội dung câu hỏi + hình ảnh
+        var noiDungHtml = '<p style="font-size:14.5px; font-weight:500; margin:0 0 16px; color:#1c1c1e; line-height:1.5;">'
+                       + escapeHtml(ct.NoiDungCauHoi) + '</p>';
+
+        if (ct.HinhAnh) {
+            noiDungHtml += '<div style="text-align:center; margin-bottom:16px;">'
+                        + '<img src="/Images/' + escapeHtml(ct.HinhAnh) + '" '
+                        + 'style="max-width:100%; max-height:280px; border-radius:6px; border:1px solid #e8e8e8;" '
+                        + 'onerror="this.style.display=\'none\'"/>'
+                        + '</div>';
+        }
+
+        // 4 lựa chọn
+        var dapAnHtml = '<div style="display:flex; flex-direction:column; gap:8px;">';
+        var chars = ['A', 'B', 'C', 'D'];
+
+        ct.LuaChon.forEach(function (lc, i) {
+            var ch = chars[i] || (i + 1);
+            var bg = "white";
+            var border = "1px solid #e8e8e8";
+            var circleBg = "#fafafa";
+            var circleColor = "#525252";
+            var circleBorder = "1px solid #e8e8e8";
+            var icon = "";
+
+            var userChon = (ct.MaLuaChonDaChon === lc.MaLuaChon);
+            var laDung = (lc.LaDapAnDung === true);
+
+            if (laDung) {
+                // Đáp án đúng → xanh
+                bg = "#f0fdf4";
+                border = "1px solid #86efac";
+                circleBg = "#15803d";
+                circleColor = "white";
+                circleBorder = "none";
+                icon = '<span style="color:#15803d; font-size:14px; font-weight:600;">✓</span>';
+            } else if (userChon && !laDung) {
+                // User chọn nhưng sai → đỏ
+                bg = "#fef2f2";
+                border = "1px solid #fca5a5";
+                circleBg = "#b91c1c";
+                circleColor = "white";
+                circleBorder = "none";
+                icon = '<span style="color:#b91c1c; font-size:14px; font-weight:600;">✕</span>';
+            }
+
+            dapAnHtml +=
+                '<div style="background:' + bg + '; border:' + border + '; border-radius:6px; '
+                + 'padding:10px 14px; display:flex; align-items:center; gap:10px;">'
+                + '  <span style="width:24px; height:24px; border-radius:50%; '
+                + 'background:' + circleBg + '; color:' + circleColor + '; border:' + circleBorder + '; '
+                + 'display:flex; align-items:center; justify-content:center; '
+                + 'font-size:11.5px; font-weight:600; flex-shrink:0;">' + ch + '</span>'
+                + '  <span style="font-size:13px; flex:1;">' + escapeHtml(lc.NoiDung) + '</span>'
+                + icon
+                + '</div>';
+        });
+
+        dapAnHtml += '</div>';
+
+        // Giải thích
+        var giaiThichHtml = "";
+        if (ct.GiaiThich) {
+            giaiThichHtml =
+                '<div style="margin-top:16px; padding:12px 14px; background:#fafafa; '
+                + 'border-left:3px solid #1677ff; border-radius:0 6px 6px 0;">'
+                + '<p style="font-size:12px; font-weight:600; color:#525252; margin:0 0 4px;">Giải thích</p>'
+                + '<p style="font-size:12.5px; color:#1c1c1e; margin:0; line-height:1.55;">'
+                + escapeHtml(ct.GiaiThich) + '</p>'
+                + '</div>';
+        }
+
+        // Tổng hợp
+        document.getElementById("khuVucCauHoi").innerHTML =
+            headerHtml + noiDungHtml + dapAnHtml + giaiThichHtml;
+    }
+
+    // ============================================================
+    //  THỐNG KÊ DƯỚI SIDEBAR
+    // ============================================================
+    function tinhThongKe() {
+        var soDung = 0, soSai = 0, soLiet = 0;
+
+        DANH_SACH_CAU.forEach(function (ct) {
+            if (ct.DungHaySai === true) soDung++;
+            else if (ct.DungHaySai === false) soSai++;
+            if (ct.LaCauDiemLiet === true) soLiet++;
+        });
+
+        document.getElementById("soDung").innerText = soDung;
+        document.getElementById("soSai").innerText = soSai;
+        document.getElementById("soLiet").innerText = soLiet;
+    }
+</script>

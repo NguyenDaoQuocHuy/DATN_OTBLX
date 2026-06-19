@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5d293a80027f41a088e293c40c099c6f" Name="Diagram1">
+        <EntityTypeShape EntityType="ONTHI_BANGLAI_64130855Model.BAI_THI" Width="1.5" PointX="3" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ONTHI_BANGLAI_64130855Model.CAU_HOI" Width="1.5" PointX="5.25" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ONTHI_BANGLAI_64130855Model.CHI_TIET_BAI_THI" Width="1.5" PointX="9.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ONTHI_BANGLAI_64130855Model.CHU_DE" Width="1.5" PointX="3" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ONTHI_BANGLAI_64130855Model.HANG_BANG" Width="1.5" PointX="0.75" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ONTHI_BANGLAI_64130855Model.LUA_CHON" Width="1.5" PointX="7.5" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="ONTHI_BANGLAI_64130855Model.NGUOI_DUNG" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="ONTHI_BANGLAI_64130855Model.FK_BAI_THI_HANG_BANG" ManuallyRouted="false" />
+        <AssociationConnector Association="ONTHI_BANGLAI_64130855Model.FK_CHITIET_BAITHI" ManuallyRouted="false" />
+        <AssociationConnector Association="ONTHI_BANGLAI_64130855Model.FK_CAU_HOI_CHU_DE" ManuallyRouted="false" />
+        <AssociationConnector Association="ONTHI_BANGLAI_64130855Model.FK_CHITIET_CAUHOI" ManuallyRouted="false" />
+        <AssociationConnector Association="ONTHI_BANGLAI_64130855Model.FK_LUA_CHON_CAU_HOI" ManuallyRouted="false" />
+        <AssociationConnector Association="ONTHI_BANGLAI_64130855Model.FK_CHITIET_LUACHON" ManuallyRouted="false" />
+        <AssociationConnector Association="ONTHI_BANGLAI_64130855Model.FK_CHU_DE_HANG_BANG" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

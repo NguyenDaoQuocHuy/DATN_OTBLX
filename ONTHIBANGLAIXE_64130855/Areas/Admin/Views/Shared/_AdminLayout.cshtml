@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - HocLaiXe Admin</title>
+
+    @Styles.Render("~/Content/css")
+    <link href="~/Content/ADLayout.css" rel="stylesheet" />
+
+    @Scripts.Render("~/bundles/modernizr")
+
+</head>
+<body>
+
+    <div class="admin-wrapper">
+
+        <!-- ============ SIDEBAR ============ -->
+        <aside class="admin-sidebar" >
+            <div class="admin-logo">
+                <a href="@Url.Action("Index", "About", new { area = "Admin" })"
+                   style="text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:6px;">
+                    <img src="@Url.Content("~/Images/Logo.png")"
+                         alt="HocLaiXe"
+                         style="height:60px; width:auto;" />
+                    <p class="admin-logo-text" style="margin:0;">HocLaiXe</p>
+                </a>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="@Url.Action("Index", "NguoiDung", new { area = "Admin" })"
+                   class="admin-nav-item nav-user">
+                    <span>👤</span> Quản lý Người Dùng
+                </a>
+
+                <a href="@Url.Action("Index", "ChuDe", new { area = "Admin" })"
+                   class="admin-nav-item nav-category">
+                    <span>🏷️</span> Quản lý Chủ Đề
+                </a>
+
+                <a href="@Url.Action("Index", "CauHoi", new { area = "Admin" })"
+                   class="admin-nav-item nav-question">
+                    <span>📋</span> Quản lý Câu hỏi
+                </a>
+
+   @*             <a href="@Url.Action("Index", "DeThi", new { area = "Admin" })"
+                   class="admin-nav-item nav-exam">
+                    <span>📝</span> Tạo đề thi ngẫu nhiên
+                </a>*@
+
+                <a href="@Url.Action("Index", "LichSuThi", new { area = "Admin" })"
+                   class="admin-nav-item nav-stat">
+                    <span>📊</span> Thống kê
+                </a>
+
+                <div class="admin-nav-divider"></div>
+
+                <a href="@Url.Action("Logout", "Account", new { area = "" })"
+                   class="admin-nav-item danger">
+                    <span>🚪</span> Đăng xuất
+                </a>
+            </nav>
+        </aside>
+
+        <!-- ============ MAIN ============ -->
+        <main class="admin-main">
+
+            <!-- Topbar -->
+            <div class="admin-topbar">
+                <p class="admin-topbar-title">Trang quản trị hệ thống</p>
+                <div class="admin-topbar-greeting">
+                    @if (Session["HoTen"] != null)
+                    {
+                        <span>👋 Chào mừng, <strong>@Session["HoTen"]</strong></span>
+                    }
+                    else
+                    {
+                        <span>👋 Chào mừng ADMIN</span>
+                    }
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="admin-content">
+                @RenderBody()
+            </div>
+
+        </main>
+
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

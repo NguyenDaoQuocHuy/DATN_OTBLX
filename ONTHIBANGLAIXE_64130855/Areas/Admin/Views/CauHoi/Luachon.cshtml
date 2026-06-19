@@ -1,0 +1,126 @@
+﻿
+
+<!-- Modal Quản lý Lựa Chọn -->
+<div id="optionModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+     background:rgba(0,0,0,0.4); z-index:9999; justify-content:center; align-items:center;">
+
+    <div style="background:white; border-radius:14px; width:100%; max-width:560px;
+                max-height:90vh; overflow:hidden; display:flex; flex-direction:column;
+                box-shadow:0 10px 40px rgba(0,0,0,0.15);">
+
+        <!-- Header -->
+        <div style="padding:18px 22px; border-bottom:1px solid #f0f0f0;
+                    display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+            <div style="flex:1; min-width:0;">
+                <h5 style="font-weight:700; font-size:18px; color:#1c1c1e; margin:0 0 6px;">
+                    Quản lý lựa chọn
+                </h5>
+                <p id="optionModalQuestionTitle"
+                   style="font-size:14.5px; font-weight:500; color:#3a3a3c; margin:0; line-height:1.55;
+                          display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+                          overflow:hidden;">
+                    Đang tải câu hỏi...
+                </p>
+            </div>
+            <button onclick="closeModal()" type="button"
+                    style="background:none; border:none; font-size:20px; cursor:pointer;
+                           color:#8e8e93; line-height:1; padding:0; flex-shrink:0;">
+                ✕
+            </button>
+        </div>
+
+        <!-- Body -->
+        <div style="padding:16px 22px; overflow-y:auto; flex:1;">
+
+            <!-- Hint row -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <p id="optionHint" style="font-size:12px; color:#8e8e93; margin:0;">
+                    Chọn ô tròn để đánh dấu đáp án đúng
+                </p>
+                <span id="saveStatus"
+                      style="font-size:12px; color:#52c41a; display:none; align-items:center; gap:5px;">
+                    <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#52c41a;"></span>
+                    Đã lưu
+                </span>
+            </div>
+
+            <!-- Danh sách lựa chọn -->
+            <div id="optionContent">
+                <div style="text-align:center; color:#8e8e93; padding:20px;">Đang tải...</div>
+            </div>
+
+            <!-- Nút thêm -->
+            <button id="btnAddOption" onclick="showAddForm()" type="button"
+                    style="width:100%; padding:11px; border:1px dashed #d9d9d9; background:transparent;
+                           color:#8e8e93; font-size:13px; cursor:pointer; border-radius:10px;
+                           margin-top:4px;">
+                + Thêm lựa chọn
+            </button>
+
+            <!-- Form thêm/sửa -->
+            <div id="optionForm" style="display:none; margin-top:16px; padding:16px;
+                                        background:#fafafa; border-radius:10px;
+                                        border:1px solid #f0f0f0;">
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                    <h6 id="optionFormTitle" style="font-weight:600; font-size:14px; color:#1c1c1e; margin:0;">
+                        Thêm lựa chọn mới
+                    </h6>
+                    <span onclick="cancelForm()"
+                          style="cursor:pointer; color:#8e8e93; font-size:14px; line-height:1; padding:2px 6px;"
+                          title="Huỷ">✕</span>
+                </div>
+
+                <input type="hidden" id="editMaLuaChon" value="" />
+
+                <div style="margin-bottom:12px;">
+                    <label style="font-size:13px; color:#3a3a3c; font-weight:500; display:block; margin-bottom:5px;">
+                        Nội dung <span style="color:#ff4d4f;">*</span>
+                    </label>
+                    <textarea id="inputNoiDung" rows="2" maxlength="500"
+                              placeholder="Nhập nội dung lựa chọn..."
+                              style="width:100%; border-radius:8px; border:1px solid #d9d9d9;
+                                     font-size:13.5px; padding:9px 12px; outline:none;
+                                     resize:none; box-sizing:border-box; font-family:inherit;
+                                     transition:border-color 0.2s;"
+                              onfocus="this.style.borderColor='#1677ff'"
+                              onblur="this.style.borderColor='#d9d9d9'"></textarea>
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;
+                                  font-size:13px; color:#3a3a3c; font-weight:500;">
+                        <input type="checkbox" id="inputLaDapAnDung"
+                               style="width:16px; height:16px; cursor:pointer; accent-color:#52c41a;" />
+                        Đánh dấu là đáp án đúng
+                    </label>
+                </div>
+
+                <div style="display:flex; gap:8px; justify-content:flex-end;">
+                    <button onclick="cancelForm()" type="button"
+                            style="background:white; color:#3a3a3c; border:1px solid #d9d9d9;
+                                   border-radius:8px; padding:8px 18px; font-size:13px; cursor:pointer;">
+                        Huỷ
+                    </button>
+                    <button onclick="saveOption()" type="button"
+                            style="background:#1c1c1e; color:white; border:none; border-radius:8px;
+                                   padding:8px 22px; font-size:13px; font-weight:500; cursor:pointer;">
+                        Lưu
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div style="padding:14px 22px; border-top:1px solid #f0f0f0;
+                    display:flex; justify-content:flex-end; gap:8px;">
+            <button onclick="closeModal()" type="button"
+                    style="padding:8px 18px; font-size:13px; background:white;
+                           border:1px solid #e0e0e0; border-radius:8px; cursor:pointer; color:#1c1c1e;">
+                Đóng
+            </button>
+        </div>
+
+    </div>
+</div>

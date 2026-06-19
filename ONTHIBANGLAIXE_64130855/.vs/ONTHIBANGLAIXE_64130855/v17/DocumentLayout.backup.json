@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\hoctap\\DATN_ONTHIBANGLAIXE_64130855\\ONTHIBANGLAIXE_64130855\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A3462947-E1BA-4809-A133-6B057171D4EA}|ONTHIBANGLAIXE_64130855.csproj|d:\\hoctap\\datn_onthibanglaixe_64130855\\onthibanglaixe_64130855\\views\\trangchu\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A3462947-E1BA-4809-A133-6B057171D4EA}|ONTHIBANGLAIXE_64130855.csproj|solutionrelative:views\\trangchu\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\hoctap\\DATN_ONTHIBANGLAIXE_64130855\\ONTHIBANGLAIXE_64130855\\Views\\TrangChu\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\TrangChu\\Index.cshtml",
+              "ToolTip": "D:\\hoctap\\DATN_ONTHIBANGLAIXE_64130855\\ONTHIBANGLAIXE_64130855\\Views\\TrangChu\\Index.cshtml",
+              "RelativeToolTip": "Views\\TrangChu\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAABaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-17T02:04:02.97Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

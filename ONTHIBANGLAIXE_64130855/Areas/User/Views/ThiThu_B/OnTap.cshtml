@@ -1,0 +1,103 @@
+﻿@{
+    ViewBag.Title = "Ôn 600 câu - Hạng " + ViewBag.Hang;
+}
+
+<div style="max-width:1200px; margin:0 auto; padding:20px;">
+
+    <!-- THANH ĐẦU -->
+    <div style="display:flex; justify-content:space-between; align-items:center;
+                padding:14px 18px; background:white; border:1px solid #f0f0f0;
+                border-radius:12px; margin-bottom:14px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+            <span style="background:#fef3c7; color:#92400e;
+                         padding:6px 14px; border-radius:8px;
+                         font-size:14px; font-weight:600;">
+                🚗 Hạng @ViewBag.Hang
+            </span>
+            <div>
+                <p style="font-size:14px; font-weight:600; margin:0; color:#1c1c1e;">
+                    Ôn 600 câu lý thuyết
+                </p>
+                <p style="font-size:11.5px; color:#8e8e93; margin:1px 0 0;" id="metaInfo">
+                    Đang tải...
+                </p>
+            </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+            <div style="width:160px; height:6px; background:#f0f0f0; border-radius:4px; overflow:hidden;">
+                <div id="progressBar" style="background:#1677ff; height:100%; width:0%; transition:width 0.3s;"></div>
+            </div>
+            <span style="font-size:12px; color:#8e8e93;" id="progressText">0%</span>
+        </div>
+    </div>
+
+    <!-- LAYOUT 2 CỘT -->
+    <div style="display:grid; grid-template-columns:1fr 280px; gap:14px;">
+
+        <div>
+            <div id="cauHoiContainer" style="background:white; border:1px solid #f0f0f0;
+                                             border-radius:12px; padding:22px; margin-bottom:12px;
+                                             min-height:380px;">
+                <div style="text-align:center; padding:60px 20px; color:#8e8e93;">
+                    Đang tải câu hỏi...
+                </div>
+            </div>
+
+            <div style="background:white; border:1px solid #f0f0f0; border-radius:12px; padding:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <button id="btnPrev" onclick="goPrev()"
+                            style="padding:8px 14px; font-size:12.5px; background:white;
+                                   border:1px solid #e0e0e0; border-radius:8px; cursor:pointer;">
+                        ← Câu trước
+                    </button>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <input type="number" id="inputJump" placeholder="Đến câu..." min="1" max="600"
+                               style="width:90px; padding:6px 10px; font-size:12px;
+                                      border:1px solid #e0e0e0; border-radius:8px; text-align:center;" />
+                        <button onclick="goJump()"
+                                style="padding:7px 12px; font-size:12px; background:#f5f5f5;
+                                       border:1px solid #e0e0e0; border-radius:8px; cursor:pointer;">
+                            Đi đến
+                        </button>
+                    </div>
+                    <button id="btnNext" onclick="goNext()"
+                            style="padding:8px 14px; font-size:12.5px; background:#1c1c1e;
+                                   color:white; border:none; border-radius:8px; cursor:pointer;">
+                        Câu sau →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div style="background:white; border:1px solid #f0f0f0; border-radius:12px;
+                    padding:14px; height:fit-content; position:sticky; top:16px;">
+
+            <div style="margin-bottom:12px;">
+                <p style="font-size:12.5px; font-weight:600; margin:0 0 8px; color:#1c1c1e;">
+                    Danh sách 600 câu
+                </p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:10px;">
+                    <span style="display:inline-flex; align-items:center; gap:3px; color:#8e8e93;">
+                        <span style="width:9px; height:9px; border-radius:2px; background:#1677ff;"></span> Đang xem
+                    </span>
+                    <span style="display:inline-flex; align-items:center; gap:3px; color:#8e8e93;">
+                        <span style="width:9px; height:9px; border-radius:2px; background:#f6ffed; border:1px solid #52c41a;"></span> Đúng
+                    </span>
+                    <span style="display:inline-flex; align-items:center; gap:3px; color:#8e8e93;">
+                        <span style="width:9px; height:9px; border-radius:2px; background:#fef2f2; border:1px solid #cf1322;"></span> Sai
+                    </span>
+                    <span style="display:inline-flex; align-items:center; gap:3px; color:#8e8e93;">
+                        <span style="width:9px; height:9px; border-radius:2px; background:#facc15; border:1.5px solid #ca8a04;"></span> Liệt
+                    </span>
+                </div>
+            </div>
+
+            <div id="gridCauHoi" style="display:grid; grid-template-columns:repeat(8, 1fr); gap:3px;
+                                        max-height:480px; overflow-y:auto;"></div>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="~/Scripts/B_ThiThuOnTap_User.js"></script>

@@ -1,0 +1,339 @@
+﻿@{
+    ViewBag.Title = "Tài khoản của tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var user = Model as ONTHIBANGLAIXE_64130855.Models.NGUOI_DUNG;
+    string chuCai = !string.IsNullOrWhiteSpace(user?.HoTen)
+        ? user.HoTen.Trim().Substring(0, 1).ToUpper()
+        : "U";
+
+    // Xác định rank dựa vào điểm TB tổng
+    double diemTBTong = Convert.ToDouble(ViewBag.DiemTBTong ?? 0);
+    string rankBadge = "TRÌNH ĐỘ: CHƯA XẾP";
+    string rankClass = "";
+    if (ViewBag.TongBaiThi > 0)
+    {
+        if (diemTBTong >= 23) { rankBadge = "TRÌNH ĐỘ: GIỎI"; rankClass = "gioi"; }
+        else if (diemTBTong >= 20) { rankBadge = "TRÌNH ĐỘ: KHÁ"; rankClass = "kha"; }
+        else if (diemTBTong >= 17) { rankBadge = "TRÌNH ĐỘ: TRUNG BÌNH"; rankClass = "tb"; }
+        else { rankBadge = "TRÌNH ĐỘ: YẾU"; rankClass = "yeu"; }
+    }
+}
+
+<link rel="stylesheet" href="~/Content/Profile.css?v=1" />
+
+<div class="tk-page">
+
+    <div class="tk-page-header">
+        <h1>Tài khoản của tôi</h1>
+        <p>Quản lý thông tin cá nhân và bảo mật tài khoản</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="tk-alert tk-alert-success">
+            <i class="fas fa-check-circle"></i> @TempData["Success"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="tk-alert tk-alert-error">
+            <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+        </div>
+    }
+
+    <div class="tk-layout">
+
+        <!-- SIDEBAR -->
+        <div class="tk-sidebar">
+            <div class="tk-profile-card">
+                <div class="tk-profile-avatar">@chuCai</div>
+                <div class="tk-profile-name">@user.HoTen</div>
+                <div class="tk-profile-email">@user.Email</div>
+                <div class="tk-rank-badge @rankClass">
+                    <i class="fas fa-trophy"></i> @rankBadge
+                </div>
+            </div>
+
+            <div class="tk-tabs">
+                <a href="#" class="tk-tab active" onclick="switchTab('profile', this); return false;">
+                    <i class="fas fa-user"></i> Thông tin cá nhân
+                </a>
+                <a href="#" class="tk-tab" onclick="switchTab('password', this); return false;">
+                    <i class="fas fa-key"></i> Đổi mật khẩu
+                </a>
+                <a href="#" class="tk-tab" onclick="switchTab('stats', this); return false;">
+                    <i class="fas fa-chart-line"></i> Thống kê học tập
+                </a>
+                <a href="@Url.Action("Index", "LichSuThi", new { area = "User" })" class="tk-tab">
+                    <i class="fas fa-history"></i> Lịch sử bài thi
+                    <span class="tk-badge-count">@ViewBag.TongBaiThi</span>
+                </a>
+            </div>
+
+            <div class="tk-sidebar-footer">
+                <a href="@Url.Action("Logout", "Account", new { area = "" })" class="tk-logout-link">
+                    <i class="fas fa-sign-out-alt"></i> Đăng xuất khỏi tài khoản
+                </a>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="tk-content">
+
+            <!-- TAB 1: THÔNG TIN CÁ NHÂN -->
+            <div id="tab-profile">
+                <h2 class="tk-section-title">Thông tin cá nhân</h2>
+                <p class="tk-section-desc">Cập nhật thông tin tài khoản của bạn</p>
+
+                @using (Html.BeginForm("Update", "Profile", new { area = "User" }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="tk-form-row">
+                        <div class="tk-form-group">
+                            <label>Họ và tên <span class="tk-required">*</span></label>
+                            <div class="tk-input-wrap">
+                                <i class="fas fa-user tk-input-icon"></i>
+                                <input type="text" name="HoTen" value="@user.HoTen" required maxlength="150" />
+                            </div>
+                        </div>
+                        <div class="tk-form-group">
+                            <label>Số điện thoại</label>
+                            <div class="tk-input-wrap">
+                                <i class="fas fa-phone tk-input-icon"></i>
+                                <input type="tel" name="SoDienThoai" value="@user.SoDienThoai" maxlength="11" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tk-form-group">
+                        <label>Email đăng nhập</label>
+                        <div class="tk-input-wrap">
+                            <i class="fas fa-envelope tk-input-icon"></i>
+                            <input type="email" value="@user.Email" readonly />
+                        </div>
+                        <div class="tk-hint">
+                            <i class="fas fa-info-circle"></i> Email không thể thay đổi sau khi đăng ký
+                        </div>
+                    </div>
+
+                    <div class="tk-form-group">
+                        <label>Ngày đăng ký</label>
+                        <div class="tk-input-wrap">
+                            <i class="fas fa-calendar tk-input-icon"></i>
+                            <input type="text" value="@(user.NgayDangKy?.ToString("dd/MM/yyyy HH:mm"))" readonly />
+                        </div>
+                    </div>
+
+                    <div class="tk-actions">
+                        <a href="@Url.Action("Index", "Profile", new { area = "User" })" class="tk-btn tk-btn-secondary">
+                            <i class="fas fa-undo"></i> Hủy thay đổi
+                        </a>
+                        <button type="submit" class="tk-btn tk-btn-primary">
+                            <i class="fas fa-save"></i> Lưu thông tin
+                        </button>
+                    </div>
+                }
+            </div>
+
+            <!-- TAB 2: ĐỔI MẬT KHẨU -->
+            <div id="tab-password" style="display:none">
+                <h2 class="tk-section-title">Đổi mật khẩu</h2>
+                <p class="tk-section-desc">Cập nhật mật khẩu để bảo vệ tài khoản của bạn</p>
+
+                @if (TempData["PwdError"] != null)
+                {
+                    <div class="tk-alert tk-alert-error">
+                        <i class="fas fa-exclamation-circle"></i> @TempData["PwdError"]
+                    </div>
+                }
+
+                <div class="tk-info-box">
+                    <i class="fas fa-shield-alt"></i>
+                    <div class="tk-info-box-text">
+                        <strong>Gợi ý mật khẩu an toàn:</strong> Nên chứa ít nhất 6 ký tự, gồm cả chữ hoa, chữ thường, số và ký tự đặc biệt. Tránh dùng thông tin cá nhân dễ đoán.
+                    </div>
+                </div>
+
+                @using (Html.BeginForm("ChangePassword", "Profile", new { area = "User" }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="tk-form-group">
+                        <label>Mật khẩu cũ <span class="tk-required">*</span></label>
+                        <div class="tk-input-wrap">
+                            <i class="fas fa-lock tk-input-icon"></i>
+                            <input type="password" id="OldPassword" name="OldPassword" placeholder="Nhập mật khẩu hiện tại" required />
+                            <i class="fas fa-eye tk-eye-toggle" onclick="togglePwd('OldPassword', this)"></i>
+                        </div>
+                    </div>
+
+                    <div class="tk-form-group">
+                        <label>Mật khẩu mới <span class="tk-required">*</span></label>
+                        <div class="tk-input-wrap">
+                            <i class="fas fa-key tk-input-icon"></i>
+                            <input type="password" id="NewPassword" name="NewPassword" placeholder="Tối thiểu 6 ký tự" minlength="6" required oninput="checkStrength(this.value)" />
+                            <i class="fas fa-eye tk-eye-toggle" onclick="togglePwd('NewPassword', this)"></i>
+                        </div>
+                        <div class="tk-strength-bar"><div class="tk-strength-fill" id="strengthFill"></div></div>
+                        <div class="tk-strength-text" id="strengthText">Chưa nhập mật khẩu</div>
+                    </div>
+
+                    <div class="tk-form-group">
+                        <label>Xác nhận mật khẩu mới <span class="tk-required">*</span></label>
+                        <div class="tk-input-wrap">
+                            <i class="fas fa-check-circle tk-input-icon"></i>
+                            <input type="password" id="ConfirmPassword" name="ConfirmPassword" placeholder="Nhập lại mật khẩu mới" minlength="6" required oninput="checkMatch()" />
+                            <i class="fas fa-eye tk-eye-toggle" onclick="togglePwd('ConfirmPassword', this)"></i>
+                        </div>
+                        <span id="matchText" class="tk-match-text"></span>
+                    </div>
+
+                    <div class="tk-actions">
+                        <button type="reset" class="tk-btn tk-btn-secondary">
+                            <i class="fas fa-undo"></i> Hủy
+                        </button>
+                        <button type="submit" class="tk-btn tk-btn-primary">
+                            <i class="fas fa-key"></i> Đổi mật khẩu
+                        </button>
+                    </div>
+                }
+            </div>
+
+            <!-- TAB 3: THỐNG KÊ HỌC TẬP -->
+            <div id="tab-stats" style="display:none">
+                <h2 class="tk-section-title">Thống kê học tập</h2>
+                <p class="tk-section-desc">Tổng quan kết quả ôn luyện của bạn</p>
+
+                @if (ViewBag.TongBaiThi == 0)
+                {
+                    <div class="tk-info-box">
+                        <i class="fas fa-info-circle"></i>
+                        <div class="tk-info-box-text">
+                            Bạn chưa làm bài thi nào. <a href="@Url.Action("Index", "ThiThu", new { area = "User" })" style="color:#3b82f6;font-weight:600;">Bắt đầu thi thử ngay</a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <!-- Tab con -->
+                    <div class="sub-tabs">
+                        <div class="sub-tab active" onclick="switchSubTab('all', this)">
+                            Tất cả <span class="badge-count">@ViewBag.TongBaiThi</span>
+                        </div>
+                        <div class="sub-tab" onclick="switchSubTab('a1', this)">
+                            🏍 Hạng A1 <span class="badge-count">@ViewBag.A1_Tong</span>
+                        </div>
+                        <div class="sub-tab" onclick="switchSubTab('a', this)">
+                            🏍 Hạng A <span class="badge-count">@ViewBag.A_Tong</span>
+                        </div>
+                        <div class="sub-tab" onclick="switchSubTab('b', this)">
+                            🚗 Hạng B <span class="badge-count">@ViewBag.B_Tong</span>
+                        </div>
+                    </div>
+
+                    <!-- Tất cả -->
+                    <div id="sub-all">
+                        <div class="stats-grid-4">
+                            <div class="stat-card">
+                                <div class="stat-icon">📝</div>
+                                <div class="stat-number">@ViewBag.TongBaiThi</div>
+                                <div class="stat-label">Bài thi</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">✅</div>
+                                <div class="stat-number" style="color:#10b981">@ViewBag.TongDau</div>
+                                <div class="stat-label">Đậu</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">❌</div>
+                                <div class="stat-number" style="color:#ef4444">@ViewBag.TongRot</div>
+                                <div class="stat-label">Rớt</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">⭐</div>
+                                <div class="stat-number">@ViewBag.DiemTBTong</div>
+                                <div class="stat-label">Điểm TB</div>
+                            </div>
+                        </div>
+                        <div class="rank-info">
+                            🏆 <strong>Trình độ tổng:</strong> @rankBadge.Replace("TRÌNH ĐỘ: ", "") - Tỉ lệ đậu @ViewBag.TiLeDauTong%
+                        </div>
+                    </div>
+
+                    <!-- A1 -->
+                    <div id="sub-a1" style="display:none">
+                        @if (ViewBag.A1_Tong > 0)
+                        {
+                            <div class="stats-grid-4">
+                                <div class="stat-card"><div class="stat-icon">📝</div><div class="stat-number">@ViewBag.A1_Tong</div><div class="stat-label">Bài thi</div></div>
+                                <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-number" style="color:#10b981">@ViewBag.A1_Dau</div><div class="stat-label">Đậu</div></div>
+                                <div class="stat-card"><div class="stat-icon">❌</div><div class="stat-number" style="color:#ef4444">@ViewBag.A1_Rot</div><div class="stat-label">Rớt</div></div>
+                                <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-number">@ViewBag.A1_DiemTB</div><div class="stat-label">Điểm TB</div></div>
+                            </div>
+                            <div class="rank-info">🏍 <strong>Hạng A1:</strong> Tỉ lệ đậu @ViewBag.A1_TiLe%</div>
+                        }
+                        else
+                        {
+                            <div class="tk-empty-state">
+                                <i class="fas fa-info-circle"></i> Bạn chưa làm bài thi hạng A1 nào
+                            </div>
+                        }
+                    </div>
+
+                    <!-- A -->
+                    <div id="sub-a" style="display:none">
+                        @if (ViewBag.A_Tong > 0)
+                        {
+                            <div class="stats-grid-4">
+                                <div class="stat-card"><div class="stat-icon">📝</div><div class="stat-number">@ViewBag.A_Tong</div><div class="stat-label">Bài thi</div></div>
+                                <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-number" style="color:#10b981">@ViewBag.A_Dau</div><div class="stat-label">Đậu</div></div>
+                                <div class="stat-card"><div class="stat-icon">❌</div><div class="stat-number" style="color:#ef4444">@ViewBag.A_Rot</div><div class="stat-label">Rớt</div></div>
+                                <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-number">@ViewBag.A_DiemTB</div><div class="stat-label">Điểm TB</div></div>
+                            </div>
+                            <div class="rank-info">🏍 <strong>Hạng A:</strong> Tỉ lệ đậu @ViewBag.A_TiLe%</div>
+                        }
+                        else
+                        {
+                            <div class="tk-empty-state">
+                                <i class="fas fa-info-circle"></i> Bạn chưa làm bài thi hạng A nào
+                            </div>
+                        }
+                    </div>
+
+                    <!-- B -->
+                    <div id="sub-b" style="display:none">
+                        @if (ViewBag.B_Tong > 0)
+                        {
+                            <div class="stats-grid-4">
+                                <div class="stat-card"><div class="stat-icon">📝</div><div class="stat-number">@ViewBag.B_Tong</div><div class="stat-label">Bài thi</div></div>
+                                <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-number" style="color:#10b981">@ViewBag.B_Dau</div><div class="stat-label">Đậu</div></div>
+                                <div class="stat-card"><div class="stat-icon">❌</div><div class="stat-number" style="color:#ef4444">@ViewBag.B_Rot</div><div class="stat-label">Rớt</div></div>
+                                <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-number">@ViewBag.B_DiemTB</div><div class="stat-label">Điểm TB</div></div>
+                            </div>
+                            <div class="rank-info">🚗 <strong>Hạng B:</strong> Tỉ lệ đậu @ViewBag.B_TiLe%</div>
+                        }
+                        else
+                        {
+                            <div class="tk-empty-state">
+                                <i class="fas fa-info-circle"></i> Bạn chưa làm bài thi hạng B nào
+                            </div>
+                        }
+                    </div>
+
+                    <!-- AI box -->
+                    <div class="tk-ai-box">
+                        <div class="tk-ai-icon"><i class="fas fa-robot"></i></div>
+                        <div class="tk-ai-text">
+                            <strong>Đề xuất từ AI:</strong> Xem phân tích chi tiết khả năng đậu/rớt, gợi ý câu cần ôn lại bằng Machine Learning.
+                            <br>👉 <a href="@Url.Action("Index", "PhanTich", new { area = "User" })" style="color:#3b82f6;font-weight:600;">Xem phân tích chi tiết</a>
+                        </div>
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/Profile.js"></script>

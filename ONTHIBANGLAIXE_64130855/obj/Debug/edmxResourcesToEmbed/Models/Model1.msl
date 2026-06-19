@@ -1,0 +1,372 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="ONTHI_BANGLAI_64130855ModelStoreContainer" CdmEntityContainer="ONTHI_BANGLAI_64130855Entities19">
+    <EntitySetMapping Name="BAI_THI">
+      <EntityTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.BAI_THI">
+        <MappingFragment StoreEntitySet="BAI_THI">
+          <ScalarProperty Name="MaBaiThi" ColumnName="MaBaiThi" />
+          <ScalarProperty Name="MaNguoiDung" ColumnName="MaNguoiDung" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="TenHang" ColumnName="TenHang" />
+          <ScalarProperty Name="ThoiDiemBatDau" ColumnName="ThoiDiemBatDau" />
+          <ScalarProperty Name="ThoiDiemKetThuc" ColumnName="ThoiDiemKetThuc" />
+          <ScalarProperty Name="TongSoCau" ColumnName="TongSoCau" />
+          <ScalarProperty Name="SoCauDung" ColumnName="SoCauDung" />
+          <ScalarProperty Name="Diem" ColumnName="Diem" />
+          <ScalarProperty Name="KetQua" ColumnName="KetQua" />
+          <ScalarProperty Name="SaiCauDiemLiet" ColumnName="SaiCauDiemLiet" />
+          <ScalarProperty Name="ThoiLuongLamBai" ColumnName="ThoiLuongLamBai" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CAU_HOI">
+      <EntityTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.CAU_HOI">
+        <MappingFragment StoreEntitySet="CAU_HOI">
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+          <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="DoKho" ColumnName="DoKho" />
+          <ScalarProperty Name="LaCauDiemLiet" ColumnName="LaCauDiemLiet" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="GiaiThich" ColumnName="GiaiThich" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CHI_TIET_BAI_THI">
+      <EntityTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.CHI_TIET_BAI_THI">
+        <MappingFragment StoreEntitySet="CHI_TIET_BAI_THI">
+          <ScalarProperty Name="MaChiTiet" ColumnName="MaChiTiet" />
+          <ScalarProperty Name="MaBaiThi" ColumnName="MaBaiThi" />
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="MaLuaChon" ColumnName="MaLuaChon" />
+          <ScalarProperty Name="DungHaySai" ColumnName="DungHaySai" />
+          <ScalarProperty Name="ThoiGianLam" ColumnName="ThoiGianLam" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CHU_DE">
+      <EntityTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.CHU_DE">
+        <MappingFragment StoreEntitySet="CHU_DE">
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="TenChuDe" ColumnName="TenChuDe" />
+          <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HANG_BANG">
+      <EntityTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.HANG_BANG">
+        <MappingFragment StoreEntitySet="HANG_BANG">
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="TenHang" ColumnName="TenHang" />
+          <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LUA_CHON">
+      <EntityTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.LUA_CHON">
+        <MappingFragment StoreEntitySet="LUA_CHON">
+          <ScalarProperty Name="MaLuaChon" ColumnName="MaLuaChon" />
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+          <ScalarProperty Name="LaDapAnDung" ColumnName="LaDapAnDung" />
+          <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NGUOI_DUNG">
+      <EntityTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.NGUOI_DUNG">
+        <MappingFragment StoreEntitySet="NGUOI_DUNG">
+          <ScalarProperty Name="MaNguoiDung" ColumnName="MaNguoiDung" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="MatKhau" ColumnName="MatKhau" />
+          <ScalarProperty Name="Salt" ColumnName="Salt" />
+          <ScalarProperty Name="SoDienThoai" ColumnName="SoDienThoai" />
+          <ScalarProperty Name="NgayDangKy" ColumnName="NgayDangKy" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+          <ScalarProperty Name="VaiTro" ColumnName="VaiTro" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="ADD_CauHoi" FunctionName="ONTHI_BANGLAI_64130855Model.Store.ADD_CauHoi" />
+    <FunctionImportMapping FunctionImportName="ADD_CHU_DE" FunctionName="ONTHI_BANGLAI_64130855Model.Store.ADD_CHU_DE" />
+    <FunctionImportMapping FunctionImportName="ADD_LuaChon" FunctionName="ONTHI_BANGLAI_64130855Model.Store.ADD_LuaChon" />
+    <FunctionImportMapping FunctionImportName="ADD_NguoiDung" FunctionName="ONTHI_BANGLAI_64130855Model.Store.ADD_NguoiDung" />
+    <FunctionImportMapping FunctionImportName="DELETE_CauHoi" FunctionName="ONTHI_BANGLAI_64130855Model.Store.DELETE_CauHoi" />
+    <FunctionImportMapping FunctionImportName="DELETE_CHUDE" FunctionName="ONTHI_BANGLAI_64130855Model.Store.DELETE_CHUDE" />
+    <FunctionImportMapping FunctionImportName="DELETE_LuaChon" FunctionName="ONTHI_BANGLAI_64130855Model.Store.DELETE_LuaChon" />
+    <FunctionImportMapping FunctionImportName="DELETE_NguoiDung" FunctionName="ONTHI_BANGLAI_64130855Model.Store.DELETE_NguoiDung" />
+    <FunctionImportMapping FunctionImportName="EDIT_CauHoi" FunctionName="ONTHI_BANGLAI_64130855Model.Store.EDIT_CauHoi" />
+    <FunctionImportMapping FunctionImportName="EDIT_CHUDE" FunctionName="ONTHI_BANGLAI_64130855Model.Store.EDIT_CHUDE" />
+    <FunctionImportMapping FunctionImportName="EDIT_LuaChon" FunctionName="ONTHI_BANGLAI_64130855Model.Store.EDIT_LuaChon" />
+    <FunctionImportMapping FunctionImportName="EDIT_NguoiDung" FunctionName="ONTHI_BANGLAI_64130855Model.Store.EDIT_NguoiDung" />
+    <FunctionImportMapping FunctionImportName="GET_250_CAU_A" FunctionName="ONTHI_BANGLAI_64130855Model.Store.GET_250_CAU_A">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.GET_250_CAU_A_Result">
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+          <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="DoKho" ColumnName="DoKho" />
+          <ScalarProperty Name="LaCauDiemLiet" ColumnName="LaCauDiemLiet" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="GiaiThich" ColumnName="GiaiThich" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GET_600_CAU_B" FunctionName="ONTHI_BANGLAI_64130855Model.Store.GET_600_CAU_B">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.GET_600_CAU_B_Result">
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+          <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="LaCauDiemLiet" ColumnName="LaCauDiemLiet" />
+          <ScalarProperty Name="GiaiThich" ColumnName="GiaiThich" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="DoKho" ColumnName="DoKho" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GET_CAU_HOI_THEO_CHU_DE" FunctionName="ONTHI_BANGLAI_64130855Model.Store.GET_CAU_HOI_THEO_CHU_DE">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.GET_CAU_HOI_THEO_CHU_DE_Result">
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+          <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="LaCauDiemLiet" ColumnName="LaCauDiemLiet" />
+          <ScalarProperty Name="GiaiThich" ColumnName="GiaiThich" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="DoKho" ColumnName="DoKho" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GET_CauHoi" FunctionName="ONTHI_BANGLAI_64130855Model.Store.GET_CauHoi">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.GET_CauHoi_Result">
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+          <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="DoKho" ColumnName="DoKho" />
+          <ScalarProperty Name="LaCauDiemLiet" ColumnName="LaCauDiemLiet" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="GiaiThich" ColumnName="GiaiThich" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GET_CauHoiTheoID" FunctionName="ONTHI_BANGLAI_64130855Model.Store.GET_CauHoiTheoID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.GET_CauHoiTheoID_Result">
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+          <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="DoKho" ColumnName="DoKho" />
+          <ScalarProperty Name="LaCauDiemLiet" ColumnName="LaCauDiemLiet" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="GiaiThich" ColumnName="GiaiThich" />
+          <ScalarProperty Name="MaLuaChon" ColumnName="MaLuaChon" />
+          <ScalarProperty Name="LuaChon" ColumnName="LuaChon" />
+          <ScalarProperty Name="LaDapAnDung" ColumnName="LaDapAnDung" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GET_CHI_TIET_BAI_THI" FunctionName="ONTHI_BANGLAI_64130855Model.Store.GET_CHI_TIET_BAI_THI">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.GET_CHI_TIET_BAI_THI_Result">
+          <ScalarProperty Name="MaChiTiet" ColumnName="MaChiTiet" />
+          <ScalarProperty Name="MaBaiThi" ColumnName="MaBaiThi" />
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="MaLuaChonDaChon" ColumnName="MaLuaChonDaChon" />
+          <ScalarProperty Name="DungHaySai" ColumnName="DungHaySai" />
+          <ScalarProperty Name="ThoiGianLam" ColumnName="ThoiGianLam" />
+          <ScalarProperty Name="NoiDungCauHoi" ColumnName="NoiDungCauHoi" />
+          <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+          <ScalarProperty Name="LaCauDiemLiet" ColumnName="LaCauDiemLiet" />
+          <ScalarProperty Name="GiaiThich" ColumnName="GiaiThich" />
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="TenChuDe" ColumnName="TenChuDe" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GET_CHUDE" FunctionName="ONTHI_BANGLAI_64130855Model.Store.GET_CHUDE">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.GET_CHUDE_Result">
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="TenChuDe" ColumnName="TenChuDe" />
+          <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GET_DE_THI_25_CAU_A" FunctionName="ONTHI_BANGLAI_64130855Model.Store.GET_DE_THI_25_CAU_A">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.GET_DE_THI_25_CAU_A_Result">
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+          <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="DoKho" ColumnName="DoKho" />
+          <ScalarProperty Name="LaCauDiemLiet" ColumnName="LaCauDiemLiet" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="GiaiThich" ColumnName="GiaiThich" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GET_DE_THI_30_CAU_B" FunctionName="ONTHI_BANGLAI_64130855Model.Store.GET_DE_THI_30_CAU_B">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.GET_DE_THI_30_CAU_B_Result">
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+          <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="DoKho" ColumnName="DoKho" />
+          <ScalarProperty Name="LaCauDiemLiet" ColumnName="LaCauDiemLiet" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="GiaiThich" ColumnName="GiaiThich" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GET_DEM_CAU_THEO_CHU_DE" FunctionName="ONTHI_BANGLAI_64130855Model.Store.GET_DEM_CAU_THEO_CHU_DE">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.GET_DEM_CAU_THEO_CHU_DE_Result">
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="TenChuDe" ColumnName="TenChuDe" />
+          <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+          <ScalarProperty Name="SoCau" ColumnName="SoCau" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GET_LICH_SU_USER" FunctionName="ONTHI_BANGLAI_64130855Model.Store.GET_LICH_SU_USER">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.GET_LICH_SU_USER_Result">
+          <ScalarProperty Name="MaBaiThi" ColumnName="MaBaiThi" />
+          <ScalarProperty Name="MaNguoiDung" ColumnName="MaNguoiDung" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="TenHang" ColumnName="TenHang" />
+          <ScalarProperty Name="ThoiDiemBatDau" ColumnName="ThoiDiemBatDau" />
+          <ScalarProperty Name="ThoiDiemKetThuc" ColumnName="ThoiDiemKetThuc" />
+          <ScalarProperty Name="TongSoCau" ColumnName="TongSoCau" />
+          <ScalarProperty Name="SoCauDung" ColumnName="SoCauDung" />
+          <ScalarProperty Name="Diem" ColumnName="Diem" />
+          <ScalarProperty Name="KetQua" ColumnName="KetQua" />
+          <ScalarProperty Name="SaiCauDiemLiet" ColumnName="SaiCauDiemLiet" />
+          <ScalarProperty Name="ThoiLuongLamBai" ColumnName="ThoiLuongLamBai" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GET_LuaChon" FunctionName="ONTHI_BANGLAI_64130855Model.Store.GET_LuaChon">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.GET_LuaChon_Result">
+          <ScalarProperty Name="MaLuaChon" ColumnName="MaLuaChon" />
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+          <ScalarProperty Name="LaDapAnDung" ColumnName="LaDapAnDung" />
+          <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GET_NguoiDung" FunctionName="ONTHI_BANGLAI_64130855Model.Store.GET_NguoiDung">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.GET_NguoiDung_Result">
+          <ScalarProperty Name="MaNguoiDung" ColumnName="MaNguoiDung" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="MatKhau" ColumnName="MatKhau" />
+          <ScalarProperty Name="Salt" ColumnName="Salt" />
+          <ScalarProperty Name="SoDienThoai" ColumnName="SoDienThoai" />
+          <ScalarProperty Name="NgayDangKy" ColumnName="NgayDangKy" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+          <ScalarProperty Name="VaiTro" ColumnName="VaiTro" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="INSERT_BAI_THI" FunctionName="ONTHI_BANGLAI_64130855Model.Store.INSERT_BAI_THI" />
+    <FunctionImportMapping FunctionImportName="LayCauDiemLiet" FunctionName="ONTHI_BANGLAI_64130855Model.Store.LayCauDiemLiet">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.LayCauDiemLiet_Result">
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="CauHoi" ColumnName="CauHoi" />
+          <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="LaCauDiemLiet" ColumnName="LaCauDiemLiet" />
+          <ScalarProperty Name="GiaiThich" ColumnName="GiaiThich" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="LayCauDiemLiet_A" FunctionName="ONTHI_BANGLAI_64130855Model.Store.LayCauDiemLiet_A">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.LayCauDiemLiet_A_Result">
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+          <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="LaCauDiemLiet" ColumnName="LaCauDiemLiet" />
+          <ScalarProperty Name="GiaiThich" ColumnName="GiaiThich" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="DoKho" ColumnName="DoKho" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="LayCauDiemLiet_B" FunctionName="ONTHI_BANGLAI_64130855Model.Store.LayCauDiemLiet_B">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.LayCauDiemLiet_B_Result">
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+          <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="LaCauDiemLiet" ColumnName="LaCauDiemLiet" />
+          <ScalarProperty Name="GiaiThich" ColumnName="GiaiThich" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="DoKho" ColumnName="DoKho" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="LayCauHoiTheoChuDe" FunctionName="ONTHI_BANGLAI_64130855Model.Store.LayCauHoiTheoChuDe">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.LayCauHoiTheoChuDe_Result">
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="CauHoi" ColumnName="CauHoi" />
+          <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+          <ScalarProperty Name="DoKho" ColumnName="DoKho" />
+          <ScalarProperty Name="LaCauDiemLiet" ColumnName="LaCauDiemLiet" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="GiaiThich" ColumnName="GiaiThich" />
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="LayTatCaCauHoiTheoHang" FunctionName="ONTHI_BANGLAI_64130855Model.Store.LayTatCaCauHoiTheoHang">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ONTHI_BANGLAI_64130855Model.LayTatCaCauHoiTheoHang_Result">
+          <ScalarProperty Name="MaCauHoi" ColumnName="MaCauHoi" />
+          <ScalarProperty Name="CauHoi" ColumnName="CauHoi" />
+          <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+          <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+          <ScalarProperty Name="LaCauDiemLiet" ColumnName="LaCauDiemLiet" />
+          <ScalarProperty Name="GiaiThich" ColumnName="GiaiThich" />
+          <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+          <ScalarProperty Name="DoKho" ColumnName="DoKho" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+  </EntityContainerMapping>
+</Mapping>

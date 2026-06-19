@@ -1,0 +1,51 @@
+﻿@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Content/GioiThieu.css" />
+<div class="hero">
+    <div class="content">
+        <img src="@Url.Content("~/Images/Logo.png")"
+             alt="HocLaiXe"
+             style="height:150px;width:auto;vertical-align:middle;margin-right:10px;" />
+        <h1 class="title">
+            Chào mừng đến với HocLaiXe
+        </h1>
+        <div class="subtitle">Ôn thi GPLX A1 &amp; B1 — học đúng trọng tâm, thi thử như thật</div>
+
+        <div class="desc">
+            HocLaiXe giúp bạn luyện lý thuyết bằng cách <b>ôn theo chủ đề</b> và <b>thi thử ngẫu nhiên</b>.
+            Sau mỗi lần làm bài, hệ thống tổng hợp kết quả để bạn biết mình đang mạnh/yếu ở đâu, từ đó ôn tập hiệu quả hơn.
+            Mục tiêu của trang là giúp bạn tự tin trước ngày thi, tránh sai các câu quan trọng và cải thiện điểm số ổn định.
+        </div>
+
+        <div class="cards">
+            <div class="cardx">
+                <div class="icon"></div>
+                <h3>📝 Thi thử A1 / B1</h3>
+                <p>
+                    Tạo đề ngẫu nhiên theo hạng bằng, làm bài và nộp bài để xem điểm ngay.
+                    Có hiển thị câu sai và cảnh báo câu điểm liệt.
+                </p>
+            </div>
+
+            <div class="cardx">
+                <div class="icon"></div>
+                <h3>📚Ôn theo chủ đề</h3>
+                <p>
+                    Luyện từng nhóm nội dung (quy tắc, biển báo, sa hình…).
+                    Học phần còn yếu trước để tiết kiệm thời gian và nhớ lâu hơn.
+                </p>
+            </div>
+
+            <div class="cardx">
+                <div class="icon"></div>
+                <h3>📊 Thống kê tiến độ</h3>
+                <p>
+                    Theo dõi số câu đúng, tỷ lệ đúng theo chủ đề và lịch sử làm bài.
+                    Dễ biết “đang vướng chỗ nào” để ôn lại đúng phần.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

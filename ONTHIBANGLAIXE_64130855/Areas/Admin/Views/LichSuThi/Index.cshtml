@@ -1,0 +1,202 @@
+﻿@{
+    ViewBag.Title = "Lịch sử bài thi";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    var danhSach = ViewBag.DanhSach as List<ONTHIBANGLAIXE_64130855.Areas.Admin.Controllers.LichSuItem>;
+    var thongKe = ViewBag.ThongKe as ONTHIBANGLAIXE_64130855.Areas.Admin.Controllers.ThongKeDto;
+    int tongDong = ViewBag.TongDong ?? 0;
+    int trangSo = ViewBag.TrangSo ?? 1;
+    int kichThuoc = ViewBag.KichThuoc ?? 10;
+    int tongTrang = ViewBag.TongTrang ?? 1;
+    int batDau = tongDong == 0 ? 0 : (trangSo - 1) * kichThuoc + 1;
+    int ketThuc = Math.Min(trangSo * kichThuoc, tongDong);
+}
+
+<div style="background: linear-gradient(135deg, #e8f4fd 0%, #c8e6f8 50%, #a8d4f0 100%);
+            border-radius:16px; padding:28px;">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-1" style="color:#1c1c1e;">Lịch sử bài thi</h4>
+            <span style="color:#8e8e93; font-size:14px;">@thongKe.TongBaiThi bài thi trong hệ thống</span>
+        </div>
+    </div>
+
+    <!-- 4 Ô THỐNG KÊ -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div style="background:white; border-radius:12px; padding:18px 20px; border:1px solid #ebebeb;">
+                <div style="font-size:11.5px; color:#8e8e93; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Tổng bài thi</div>
+                <div style="font-size:24px; font-weight:600; color:#1c1c1e;">@thongKe.TongBaiThi</div>
+                <div style="font-size:11.5px; color:#16a34a; margin-top:4px;">Tất cả thời gian</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div style="background:white; border-radius:12px; padding:18px 20px; border:1px solid #ebebeb;">
+                <div style="font-size:11.5px; color:#8e8e93; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Tỷ lệ đậu</div>
+                <div style="font-size:24px; font-weight:600; color:#16a34a;">
+                    @(thongKe.TongBaiThi > 0 ? Math.Round(thongKe.SoDau * 100.0 / thongKe.TongBaiThi, 1) : 0)%
+                </div>
+                <div style="font-size:11.5px; color:#8e8e93; margin-top:4px;">@thongKe.SoDau đậu / @thongKe.SoRot rớt</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div style="background:white; border-radius:12px; padding:18px 20px; border:1px solid #ebebeb;">
+                <div style="font-size:11.5px; color:#8e8e93; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Người dùng đã thi</div>
+                <div style="font-size:24px; font-weight:600; color:#1c1c1e;">@thongKe.SoUserThi</div>
+                <div style="font-size:11.5px; color:#8e8e93; margin-top:4px;">User có ít nhất 1 bài</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter -->
+    <form method="get" action="@Url.Action("Index", "LichSuThi", new { area = "Admin" })"
+          class="d-flex align-items-center gap-2 mb-4 flex-wrap">
+
+        <input type="text" name="timKiem" value="@ViewBag.TimKiem" placeholder="Tìm tên user hoặc email..."
+               style="border-radius:10px; border:1px solid #e0e0e0; font-size:14px;
+                      padding:7px 14px; background:white; outline:none; width:240px;" />
+
+        <select name="hang"
+                style="border-radius:10px; border:1px solid #e0e0e0; font-size:14px;
+                       padding:7px 14px; background:white;">
+            <option value="" @(string.IsNullOrEmpty(ViewBag.Hang as string) ? "selected" : null)>Tất cả hạng</option>
+            <option value="A1" @(ViewBag.Hang as string == "A1" ? "selected" : null)>A1</option>
+            <option value="A" @(ViewBag.Hang as string == "A" ? "selected" : null)>A</option>
+            <option value="B" @(ViewBag.Hang as string == "B" ? "selected" : null)>B</option>
+        </select>
+
+        <select name="ketQua"
+                style="border-radius:10px; border:1px solid #e0e0e0; font-size:14px;
+                       padding:7px 14px; background:white;">
+            <option value="" @(ViewBag.KetQua == null ? "selected" : null)>Tất cả kết quả</option>
+            <option value="1" @(ViewBag.KetQua != null && (int)ViewBag.KetQua == 1 ? "selected" : null)>Đậu</option>
+            <option value="0" @(ViewBag.KetQua != null && (int)ViewBag.KetQua == 0 ? "selected" : null)>Rớt</option>
+        </select>
+
+        <button type="submit" class="btn"
+                style="background:#1c1c1e; color:white; border-radius:10px;
+                       font-size:14px; padding:7px 20px; font-weight:500;">
+            Lọc
+        </button>
+
+        <a href="@Url.Action("Index", "LichSuThi", new { area = "Admin" })" class="btn"
+           style="background:white; border:1px solid #e0e0e0; border-radius:10px;
+                  font-size:14px; padding:7px 16px; color:#1c1c1e; text-decoration:none;">
+            Đặt lại
+        </a>
+    </form>
+
+    <!-- Table -->
+    <div style="background:white; border-radius:12px; border:1px solid #ebebeb; overflow:hidden;">
+        <table class="table mb-0" style="font-size:14px;">
+            <thead>
+                <tr style="background: linear-gradient(135deg, #1a3a5c, #2e86ab);">
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">ID</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Người dùng</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Hạng</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Đúng / Tổng</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Điểm</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Thời gian</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Kết quả</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Thời điểm thi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (danhSach != null && danhSach.Count > 0)
+                {
+                    foreach (var item in danhSach)
+                    {
+                        var bgColor = !item.KetQua ? "#fff5f5" : "white";
+                        var hoverColor = !item.KetQua ? "#ffe8e8" : "#fafafa";
+
+                        <tr style="border-bottom:1px solid #f2f2f2; background:@bgColor; transition:0.2s;"
+                            onmouseover="this.style.background='@hoverColor'"
+                            onmouseout="this.style.background='@bgColor'">
+
+                            <td style="padding:13px 16px; color:#8e8e93;">#@item.MaBaiThi</td>
+                            <td style="padding:13px 16px;">
+                                <div style="font-weight:500; color:#1c1c1e;">@item.HoTen</div>
+                                <div style="color:#8e8e93; font-size:12px;">@item.Email</div>
+                            </td>
+                            <td style="padding:13px 16px;">
+                                <span style="background:#e8f0fe; color:#1a56db; border-radius:6px;
+                                             padding:3px 10px; font-size:12px;">
+                                    @item.TenHang
+                                </span>
+                            </td>
+                            <td style="padding:13px 16px;">@item.SoCauDung / @item.TongSoCau</td>
+                            <td style="padding:13px 16px; font-weight:600;">@item.Diem.ToString("0.#")</td>
+                            <td style="padding:13px 16px;">@TimeSpan.FromSeconds(item.ThoiLuongLamBai).ToString(@"mm\:ss")</td>
+                            <td style="padding:13px 16px;">
+                                @if (item.KetQua)
+                                {
+                                    <span style="background:#f0fdf4; color:#16a34a; border-radius:6px;
+                                                 padding:3px 10px; font-size:12px;">Đậu</span>
+                                }
+                                else
+                                {
+                                    <span style="background:#fff1f0; color:#cf1322; border-radius:6px;
+                                                 padding:3px 10px; font-size:12px;">Rớt</span>
+                                    if (item.SaiCauDiemLiet)
+                                    {
+                                        <span style="background:#fff7e6; color:#a16207; border-radius:6px;
+                                                     padding:3px 8px; font-size:11px; margin-left:4px;">Câu liệt</span>
+                                    }
+                                }
+                            </td>
+                            <td style="padding:13px 16px; color:#525252; font-size:13px;">
+                                @item.ThoiDiemBatDau.ToString("dd/MM/yyyy HH:mm")
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" style="text-align:center; padding:40px; color:#8e8e93;">
+                            Không có bài thi nào khớp với bộ lọc
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    @if (tongTrang > 1)
+    {
+        <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2">
+            <span style="color:#8e8e93; font-size:14px;">
+                Hiển thị @batDau - @ketThuc trên tổng @tongDong bài thi
+            </span>
+
+            <div class="d-flex align-items-center gap-2">
+                @if (trangSo > 1)
+                {
+                    <a href="@Url.Action("Index", new { area = "Admin", hang = ViewBag.Hang, ketQua = ViewBag.KetQua, timKiem = ViewBag.TimKiem, ngayTu = ViewBag.NgayTu, ngayDen = ViewBag.NgayDen, trangSo = trangSo - 1 })"
+                       class="btn btn-sm"
+                       style="background:white; border:1px solid #e0e0e0; border-radius:8px;
+                              color:#1c1c1e; padding:6px 16px; font-size:14px; text-decoration:none;">
+                        ← Trước
+                    </a>
+                }
+
+                <span style="color:#8e8e93; font-size:14px;">
+                    Trang @trangSo / @tongTrang
+                </span>
+
+                @if (trangSo < tongTrang)
+                {
+                    <a href="@Url.Action("Index", new { area = "Admin", hang = ViewBag.Hang, ketQua = ViewBag.KetQua, timKiem = ViewBag.TimKiem, ngayTu = ViewBag.NgayTu, ngayDen = ViewBag.NgayDen, trangSo = trangSo + 1 })"
+                       class="btn btn-sm"
+                       style="background:white; border:1px solid #e0e0e0; border-radius:8px;
+                              color:#1c1c1e; padding:6px 16px; font-size:14px; text-decoration:none;">
+                        Tiếp →
+                    </a>
+                }
+            </div>
+        </div>
+    }
+
+</div>

@@ -1,0 +1,126 @@
+﻿@{
+    var hang = ViewBag.Hang as string;
+    ViewBag.Title = "Câu điểm liệt - Hạng " + hang;
+}
+
+<div style="max-width:1200px; margin:0 auto; padding:20px;">
+
+    <!-- THANH ĐẦU -->
+    <div style="display:flex; justify-content:space-between; align-items:center;
+                padding:14px 18px; background:white; border:1px solid #f0f0f0;
+                border-radius:12px; margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+            <span style="background:#facc15; color:#1c1c1e;
+                         padding:6px 14px; border-radius:8px;
+                         font-size:14px; font-weight:700;">
+                ⚠️ Hạng @hang
+            </span>
+            <div>
+                <p style="font-size:14px; font-weight:600; margin:0; color:#1c1c1e;">
+                    Câu điểm liệt
+                </p>
+                <p style="font-size:11.5px; color:#8e8e93; margin:1px 0 0;" id="metaInfo">
+                    Đang tải...
+                </p>
+            </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+            <div style="width:160px; height:6px; background:#f0f0f0; border-radius:4px; overflow:hidden;">
+                <div id="progressBar" style="background:#d97706; height:100%; width:0%; transition:width 0.3s;"></div>
+            </div>
+            <span style="font-size:12px; color:#8e8e93;" id="progressText">0%</span>
+        </div>
+    </div>
+
+    <!-- BANNER CẢNH BÁO -->
+    <div style="background:linear-gradient(90deg, #fef3c7 0%, #fffbeb 100%);
+                border:1px solid #fcd34d; border-radius:12px;
+                padding:12px 18px; margin-bottom:14px;
+                display:flex; align-items:center; gap:12px;">
+        <div>
+            <p style="font-size:13.5px; font-weight:600; margin:0; color:#92400e;">
+                Cảnh báo: Sai 1 câu trong nhóm này là RỚT CẢ BÀI THI
+            </p>
+            <p style="font-size:12px; color:#78350f; margin:2px 0 0;">
+                Hãy ôn thật kỹ và nhớ chính xác đáp án đúng của từng câu
+            </p>
+        </div>
+    </div>
+
+    <!-- LAYOUT 2 CỘT -->
+    <div style="display:grid; grid-template-columns:1fr 280px; gap:14px; align-items:start;">
+
+        <!-- CỘT TRÁI -->
+        <div>
+            <div id="cauHoiContainer" style="background:white; border:1px solid #f0f0f0;
+                                             border-radius:12px; padding:22px; margin-bottom:12px;
+                                             min-height:400px;">
+                <div style="text-align:center; padding:60px 20px; color:#8e8e93;">
+                    Đang tải câu hỏi...
+                </div>
+            </div>
+
+            <div style="background:white; border:1px solid #f0f0f0; border-radius:12px; padding:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <button id="btnPrev" onclick="goPrev()"
+                            style="padding:8px 14px; font-size:12.5px; background:white;
+                                   border:1px solid #e0e0e0; border-radius:8px; cursor:pointer;">
+                        ← Câu trước
+                    </button>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <input type="number" id="inputJump" placeholder="Đến câu..." min="1"
+                               style="width:90px; padding:6px 10px; font-size:12px;
+                                      border:1px solid #e0e0e0; border-radius:8px; text-align:center;" />
+                        <button onclick="goJump()"
+                                style="padding:7px 12px; font-size:12px; background:#f5f5f5;
+                                       border:1px solid #e0e0e0; border-radius:8px; cursor:pointer;">
+                            Đi đến
+                        </button>
+                    </div>
+                    <button id="btnNext" onclick="goNext()"
+                            style="padding:8px 14px; font-size:12.5px; background:#1c1c1e;
+                                   color:white; border:none; border-radius:8px; cursor:pointer;">
+                        Câu sau →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIDEBAR PHẢI -->
+        <div style="background:white; border:1px solid #f0f0f0; border-radius:12px;
+                    padding:14px;
+                    position:sticky; top:20px;
+                    max-height:calc(100vh - 40px);
+                    display:flex; flex-direction:column; min-height:0;">
+
+            <div style="margin-bottom:12px; flex-shrink:0;">
+                <p style="font-size:12.5px; font-weight:600; margin:0 0 8px; color:#1c1c1e;" id="tieuDeSidebar">
+                    Danh sách câu
+                </p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:10px;">
+                    <span style="display:inline-flex; align-items:center; gap:3px; color:#8e8e93;">
+                        <span style="width:9px; height:9px; border-radius:2px; background:#1677ff;"></span> Đang xem
+                    </span>
+                    <span style="display:inline-flex; align-items:center; gap:3px; color:#8e8e93;">
+                        <span style="width:9px; height:9px; border-radius:2px; background:#f6ffed; border:1px solid #52c41a;"></span> Đúng
+                    </span>
+                    <span style="display:inline-flex; align-items:center; gap:3px; color:#8e8e93;">
+                        <span style="width:9px; height:9px; border-radius:2px; background:#fef2f2; border:1px solid #cf1322;"></span> Sai
+                    </span>
+                    <span style="display:inline-flex; align-items:center; gap:3px; color:#8e8e93;">
+                        <span style="width:9px; height:9px; border-radius:2px; background:#facc15; border:1.5px solid #ca8a04;"></span> Chưa làm
+                    </span>
+                </div>
+            </div>
+
+            <div id="gridCauHoi" style="display:grid; grid-template-columns:repeat(8, 1fr); gap:3px;
+                                        flex:1; overflow-y:auto;
+                                        align-content:start; min-height:0;
+                                        padding-right:4px;"></div>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="~/Scripts/B_ThiThuDiemLiet_Guest.js"></script>

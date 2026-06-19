@@ -1,0 +1,136 @@
+﻿@{
+    ViewBag.Title = "Thi Thử GPLX";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="~/Content/ThiThu.css" />
+
+<div class="tt-page">
+    <div class="tt-container">
+
+        <!-- PAGE HEAD -->
+        <div class="tt-page-head">
+            <h1>Thi Thử <span class="gradient">GPLX</span> 🚦</h1>
+            <p>Chọn hạng bằng để bắt đầu ôn tập hoặc thi thử</p>
+        </div>
+
+        <!-- USER WELCOME -->
+        <div class="tt-user-banner">
+            <div class="tt-user-left">
+                <div class="tt-user-avatar">@(Session["ho_ten"] != null ? Session["ho_ten"].ToString().Substring(0, 1).ToUpper() : "U")</div>
+                <div>
+                    <div class="tt-user-title">Xin chào, @Session["ho_ten"] 👋</div>
+                    <div class="tt-user-sub">Tiếp tục học để cải thiện kết quả của bạn</div>
+                </div>
+            </div>
+            <a href="@Url.Action("Index", "LichSuThi", new { area = "User" })" class="tt-btn-history">
+                📊 Lịch sử làm bài
+            </a>
+        </div>
+
+        <!-- HẠNG BẰNG -->
+        <div class="tt-section-title">Chọn hạng bằng</div>
+        <div class="tt-exam-grid">
+
+            <!-- XE MÁY -->
+            <div class="tt-exam-card">
+                <div class="tt-card-head">
+                    <div class="tt-card-head-left">
+                        <div class="tt-card-icon moto">🏍️</div>
+                        <div>
+                            <div class="tt-card-title">Xe máy (A1, A)</div>
+                            <div class="tt-card-sub">A1: ≤125cc · A: trên 125cc</div>
+                        </div>
+                    </div>
+                    <div class="tt-card-num">
+                        <div class="big">250</div>
+                        <div class="label">Câu hỏi</div>
+                    </div>
+                </div>
+
+                <div class="tt-card-actions">
+                    <a href="@Url.Action("BatDau", "ThiThu", new { area = "User", hang = "A1" })" class="tt-btn-primary">
+                        📝 Thi A1
+                    </a>
+                    <a href="@Url.Action("BatDau", "ThiThu", new { area = "User", hang = "A" })" class="tt-btn-primary">
+                        📝 Thi A
+                    </a>
+                </div>
+                <div class="tt-card-actions">
+                    <a href="@Url.Action("OnTap", "ThiThu", new { area = "User", hang = "A1" })" class="tt-btn-outline">
+                        📚 Ôn 250 câu
+                    </a>
+                    <a href="@Url.Action("DiemLiet", "ThiThu", new { area = "User", hang = "A1" })" class="tt-btn-outline danger">
+                        ⚠️ Câu liệt
+                    </a>
+                </div>
+
+                <div class="tt-card-info">
+                    <span>⏱️ 25 câu · 19 phút</span>
+                    <span>🎯 A1: 21/25 · A: 23/25</span>
+                </div>
+            </div>
+
+            <!-- Ô TÔ -->
+            <div class="tt-exam-card oto">
+                <div class="tt-card-head">
+                    <div class="tt-card-head-left">
+                        <div class="tt-card-icon oto">🚗</div>
+                        <div>
+                            <div class="tt-card-title">Ô tô (Hạng B)</div>
+                            <div class="tt-card-sub">Xe đến 9 chỗ · Xe tải ≤ 3.5 tấn</div>
+                        </div>
+                    </div>
+                    <div class="tt-card-num">
+                        <div class="big">600</div>
+                        <div class="label">Câu hỏi</div>
+                    </div>
+                </div>
+
+                <div class="tt-card-actions single">
+                    <a href="@Url.Action("BatDau", "ThiThu_B", new { area = "User", hang = "B" })" class="tt-btn-primary">
+                        📝 Thi thử Hạng B
+                    </a>
+                </div>
+                <div class="tt-card-actions">
+                    <a href="@Url.Action("OnTap", "ThiThu_B", new { area = "User", hang = "B" })" class="tt-btn-outline">
+                        📚 Ôn 600 câu
+                    </a>
+                    <a href="@Url.Action("DiemLiet", "ThiThu_B", new { area = "User", hang = "B" })" class="tt-btn-outline danger">
+                        ⚠️ Câu liệt
+                    </a>
+                </div>
+
+                <div class="tt-card-info">
+                    <span>⏱️ 30 câu · 22 phút</span>
+                    <span>🎯 Đạt 27/30</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CHỦ ĐỀ -->
+        <div class="tt-section-title">Luyện theo chủ đề</div>
+        <div class="tt-chude-section">
+            <div class="tt-chude-header">
+                <div>
+                    <h3>Thi theo chủ đề</h3>
+                    <div class="desc">Khắc phục điểm yếu từng chương riêng biệt</div>
+                </div>
+                <div class="tt-tab-group">
+                    <button id="tabA" class="tt-tab-btn active" onclick="chuyenTabChuDe('A')">🏍️ Xe máy</button>
+                    <button id="tabB" class="tt-tab-btn" onclick="chuyenTabChuDe('B')">🚗 Ô tô (B)</button>
+                </div>
+            </div>
+
+            <div id="gridChuDe" class="tt-chude-grid">
+                <div style="grid-column:1/-1; text-align:center; padding:30px; color:#94a3b8; font-size:13px;">
+                    Đang tải...
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="~/Scripts/ThiThuIndex_User.js"></script>

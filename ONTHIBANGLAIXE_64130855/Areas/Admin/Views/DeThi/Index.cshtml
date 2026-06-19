@@ -1,0 +1,187 @@
+﻿@{
+    ViewBag.Title = "Tạo đề thi";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div style="background: linear-gradient(135deg, #e8f4fd 0%, #c8e6f8 50%, #a8d4f0 100%);
+            border-radius:16px; padding:28px;">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-1" style="color:#1c1c1e;">Tạo đề thi ngẫu nhiên</h4>
+            <span style="color:#8e8e93; font-size:13px;">Random 25 câu đúng cấu trúc thi GPLX</span>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+            <select id="selectHang"
+                    style="border-radius:10px; border:1px solid #e0e0e0;
+                           padding:7px 14px; background:white;">
+                <option value="A1">Hạng A1</option>
+                <option value="A">Hạng A</option>
+            </select>
+            <button onclick="taoDeThi()" id="btnTaoDe" class="btn fw-semibold"
+                    style="background:#1c1c1e; color:white;
+                           border-radius:10px; padding:8px 20px;">
+                Tạo đề thi
+            </button>
+        </div>
+    </div>
+
+    <div id="deThiInfo" style="display:none; background:white; border-radius:12px;
+                                padding:14px 18px; margin-bottom:14px;
+                                border:1px solid #ebebeb;">
+        <div class="d-flex gap-4 flex-wrap align-items-center" style="font-size:13.5px;">
+            <span><strong style="color:#1c1c1e;">Tổng câu:</strong> <span id="metaTotal" style="color:#1677ff; font-weight:600;">0</span></span>
+            <span><strong style="color:#1c1c1e;">Câu điểm liệt:</strong> <span id="metaDiemLiet" style="color:#cf1322; font-weight:600;">0</span></span>
+            <span><strong style="color:#1c1c1e;">Hạng:</strong> <span id="metaHang" style="color:#16a34a; font-weight:600;">-</span></span>
+            <span style="color:#8e8e93;">Tạo lúc: <span id="metaTime">-</span></span>
+        </div>
+    </div>
+
+    <!-- DANH SÁCH CÂU -->
+    <div id="deThiContainer"
+         style="background:white; border-radius:12px; border:1px solid #ebebeb; padding:16px;">
+        <div style="text-align:center; color:#8e8e93; padding:30px;">
+            Nhấn <strong>"Tạo đề thi"</strong> để random 25 câu hỏi
+        </div>
+    </div>
+</div>
+
+<script>
+   
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/\'/g, "&#039;");
+    }
+
+    
+    //  TẠO ĐỀ THI
+    function taoDeThi() {
+        var hang = document.getElementById("selectHang").value;
+        var btn = document.getElementById("btnTaoDe");
+
+        // Disable nút trong khi đang tạo
+        btn.disabled = true;
+        btn.innerText = "Đang tạo...";
+
+        document.getElementById("deThiInfo").style.display = "none";
+        document.getElementById("deThiContainer").innerHTML =
+            '<div style="text-align:center; padding:30px; color:#8e8e93;">Đang tạo đề...</div>';
+
+        fetch("/Admin/DeThi/TaoDeThi")
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+                btn.disabled = false;
+                btn.innerText = "Tạo đề thi";
+
+                if (!data.success) {
+                    alert("Lỗi tạo đề");
+                    document.getElementById("deThiContainer").innerHTML =
+                        '<div style="text-align:center; padding:30px; color:#cf1322;">Không tạo được đề thi</div>';
+                    return;
+                }
+
+                // Cập nhật thông tin tổng quan
+                var soCauDiemLiet = data.data.filter(function (q) { return q.LaCauDiemLiet === true; }).length;
+                document.getElementById("deThiInfo").style.display = "block";
+                document.getElementById("metaTotal").innerText = data.data.length;
+                document.getElementById("metaDiemLiet").innerText = soCauDiemLiet;
+                document.getElementById("metaHang").innerText = hang;
+                document.getElementById("metaTime").innerText = new Date().toLocaleTimeString("vi-VN");
+
+                renderDeThi(data.data);
+            })
+            .catch(function () {
+                btn.disabled = false;
+                btn.innerText = "Tạo đề thi";
+                alert("Không gọi được API");
+                document.getElementById("deThiContainer").innerHTML =
+                    '<div style="text-align:center; padding:30px; color:#cf1322;">Lỗi kết nối</div>';
+            });
+    }
+
+  
+    //  RENDER DANH SÁCH 25 CÂU
+
+    function renderDeThi(list) {
+       
+        var html = "";
+        list.forEach(function (q, index) {
+            var bg = q.LaCauDiemLiet ? "#fff5f5" : "white";
+            var border = q.LaCauDiemLiet ? "1px solid #ffccc7" : "1px solid #f0f0f0";
+
+            html += ''
+                + '<div style="border:' + border + '; padding:14px; background:' + bg + ';'
+                + ' border-radius:10px; margin-bottom:10px;">'
+
+                + '<div style="font-weight:600; margin-bottom:8px; color:#1c1c1e;">'
+                + 'Câu ' + (index + 1) + ': '
+                + escapeHtml(q.NoiDung)
+                + (q.LaCauDiemLiet
+                    ? ' <span style="background:#fff1f0; color:#cf1322; font-size:11px;'
+                    + ' padding:2px 8px; border-radius:6px; font-weight:500;">Câu điểm liệt</span>'
+                    : '')
+                + '</div>'
+
+                // Hiển thị hình ảnh nếu có
+                + (q.HinhAnh
+                    ? '<div style="margin:6px 0;"><img src="' + escapeHtml(q.HinhAnh)
+                    + '" style="max-width:200px; max-height:120px; border-radius:6px;" /></div>'
+                    : '')
+
+                + '<div id="options_' + q.MaCauHoi + '" style="padding-left:10px; color:#333; font-size:13.5px;">'
+                + '<span style="color:#8e8e93; font-style:italic;">Đang tải đáp án...</span>'
+                + '</div>'
+
+                + '</div>';
+        });
+
+        document.getElementById("deThiContainer").innerHTML = html;
+
+    
+        list.forEach(function (q) {
+            loadOptionsForCauHoi(q.MaCauHoi);
+        });
+    }
+
+   
+    //  LOAD ĐÁP ÁN CHO 1 CÂU
+
+    function loadOptionsForCauHoi(maCauHoi) {
+        fetch("/Admin/LuaChon/GetByCauHoi?maCauHoi=" + maCauHoi)
+            .then(function (res) { return res.json(); })
+            .then(function (options) {
+                var container = document.getElementById("options_" + maCauHoi);
+                if (!container) return;
+
+                if (!options || options.length === 0) {
+                    container.innerHTML = '<span style="color:#cf1322;">Câu này chưa có đáp án</span>';
+                    return;
+                }
+
+                var optHtml = "";
+                options.forEach(function (o, i) {
+                    var label = String.fromCharCode(65 + i); // A, B, C, D...
+                    optHtml += '<div style="padding:4px 0;">'
+                        + '<strong>' + label + '.</strong> '
+                        + escapeHtml(o.NoiDung)
+                        + (o.LaDapAnDung
+                            ? ' <span style="color:#16a34a; font-weight:500;">(Đúng)</span>'
+                            : '')
+                        + '</div>';
+                });
+                container.innerHTML = optHtml;
+            })
+            .catch(function () {
+                var container = document.getElementById("options_" + maCauHoi);
+                if (container) {
+                    container.innerHTML = '<span style="color:#cf1322;">Lỗi tải đáp án</span>';
+                }
+            });
+    }
+</script>

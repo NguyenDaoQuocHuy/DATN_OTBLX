@@ -1,0 +1,72 @@
+﻿
+@model ONTHIBANGLAIXE_64130855.Models.LoginViewModel
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container py-5" style="
+    background: linear-gradient(135deg, #e8f4fd 0%, #c8e6f8 50%, #a8d4f0 100%);
+    min-height: 100vh;
+    border-radius: 20px;">
+    <!-- Form Start -->
+    <div class="container py-5"">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card-body p-4">
+
+                        <h3 class="text-center mb-4 fw-bold">Đăng nhập</h3>
+
+                        @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+                        {
+                            <!-- Email -->
+                            <div class="mb-3 w-75 mx-auto">
+                                @Html.LabelFor(m => m.email, "Email", new { @class = "form-label fw-semibold" })
+                                @Html.TextBoxFor(m => m.email, new { @class = "form-control rounded-3", placeholder = "Nhập email" })
+                                @Html.ValidationMessageFor(m => m.email, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <!-- Password -->
+                            <div class="mb-3 w-75 mx-auto">
+                                @Html.LabelFor(m => m.mat_khau, "Mật Khẩu", new { @class = "form-label fw-semibold" })
+                                @Html.PasswordFor(m => m.mat_khau, new { @class = "form-control rounded-3", placeholder = "Nhập mật khẩu" })
+                                @Html.ValidationMessageFor(m => m.mat_khau, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <!-- Remember + Forgot -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="remember">
+                                    <label class="form-check-label">Ghi nhớ</label>
+                                </div>
+                                <a href="@Url.Action("ForgotPassword", "Account")" class="small text-decoration-none">
+                                    Quên mật khẩu?
+                                </a>
+                            </div>
+
+                            <!-- Error -->
+                            <div class="text-danger mb-2">
+                                @Html.ValidationSummary(true)
+                            </div>
+
+                            <!-- Button -->
+                            <button type="submit" class="btn btn-primary w-100 rounded-3 fw-semibold">
+                                Đăng nhập
+                            </button>
+
+                            <!-- Register -->
+                            <div class="text-center mt-3">  
+                                <span>Chưa có tài khoản? </span>
+                                <a href="@Url.Action("Register", "Account")" class="fw-semibold text-decoration-none">
+                                    Đăng ký
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Form End -->

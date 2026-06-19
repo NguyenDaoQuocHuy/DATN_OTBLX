@@ -1,0 +1,225 @@
+﻿@using ONTHIBANGLAIXE_64130855.Models;
+@{
+    ViewBag.Title = "Câu hỏi";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+@model List<CAU_HOI>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div style="background: linear-gradient(135deg, #e8f4fd 0%, #c8e6f8 50%, #a8d4f0 100%);
+            border-radius:16px; padding:28px;">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-1" style="color:#1c1c1e;">Câu hỏi</h4>
+            <span style="color:#8e8e93; font-size:14px;">@Model.Count câu hỏi trong hệ thống</span>
+        </div>
+        <a href="@Url.Action("ADD", "CauHoi")" class="btn fw-semibold"
+           style="background:#1c1c1e; color:white; border-radius:10px; padding:8px 20px; font-size:14px;">
+            Thêm câu hỏi
+        </a>
+    </div>
+
+    <!-- Filter -->
+    <form method="get" class="d-flex align-items-center gap-2 mb-4 flex-wrap">
+        <input type="text" name="maChuDe" placeholder="Nhập mã chủ đề..."
+               value="@Request["maChuDe"]"
+               style="border-radius:10px; border:1px solid #e0e0e0; font-size:14px;
+                      padding:7px 14px; background:white; outline:none; width:180px;" />
+
+        <select name="maHang"
+                style="border-radius:10px; border:1px solid #e0e0e0; font-size:14px;
+                       padding:7px 14px; background:white;">
+            <option value="" @(string.IsNullOrEmpty(Request["maHang"]) ? "selected" : null)>Tất cả hạng</option>
+            <option value="A1" @(Request["maHang"] == "A1" ? "selected" : null)>A</option>
+            <option value="B" @(Request["maHang"] == "B1" ? "selected" : null)>B</option>
+        </select>
+
+        <select name="laCauDiemLiet"
+                style="border-radius:10px; border:1px solid #e0e0e0; font-size:14px;
+                       padding:7px 14px; background:white;">
+            <option value="" @(string.IsNullOrEmpty(Request["laCauDiemLiet"]) ? "selected" : null)>Tất cả</option>
+            <option value="true" @(Request["laCauDiemLiet"] == "true" ? "selected" : null)>Điểm liệt</option>
+            <option value="false" @(Request["laCauDiemLiet"] == "false" ? "selected" : null)>Không</option>
+        </select>
+
+        <button type="submit" class="btn"
+                style="background:white; border:1px solid #e0e0e0; border-radius:10px;
+                       font-size:14px; padding:7px 16px; color:#1c1c1e;">
+            Lọc
+        </button>
+    </form>
+
+    <!-- Table -->
+    <div style="background:white; border-radius:12px; border:1px solid #ebebeb; overflow:hidden;">
+        <table class="table mb-0" style="font-size:14px;">
+            <thead>
+                <tr style="background: linear-gradient(135deg, #1a3a5c, #2e86ab);">
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">STT</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Nội dung</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Hình ảnh</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Chủ đề</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Độ khó</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Hạng</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Điểm liệt</th>
+                    <th style="color:white; font-weight:500; padding:12px 16px; border:none;">Hành động</th>
+                </tr>
+            </thead>
+            <tbody id="cauHoiTable">
+                @if (Model != null && Model.Count > 0)
+                {
+                    int stt = 1;
+                    foreach (var item in Model)
+                    {
+                        var isDiemLiet = item.LaCauDiemLiet == true;
+                        var bgColor = isDiemLiet ? "#fff5f5" : "white";
+
+                        <tr style="border-bottom:1px solid #f2f2f2; background:@bgColor; transition:0.2s;"
+                            onmouseover="this.style.background='@(isDiemLiet ? "#ffe8e8" : "#fafafa")'"
+                            onmouseout="this.style.background='@bgColor'">
+
+                            <td style="padding:13px 16px; color:#8e8e93;">@stt</td>
+                            <td style="padding:13px 16px; max-width:300px;">@item.NoiDung</td>
+                            <td style="padding:13px 16px;">
+                                @if (!string.IsNullOrEmpty(item.HinhAnh))
+                                {
+                                    <img src="@item.HinhAnh"
+                                         style="max-width:80px; max-height:50px; border-radius:6px; object-fit:cover;" />
+                                }
+                                else
+                                {
+                                    <span style="color:#8e8e93; font-size:12px;">Không có</span>
+                                }
+                            </td>
+                            <td style="padding:13px 16px;">@item.MaChuDe</td>
+                            <td style="padding:13px 16px;">@item.DoKho</td>
+                            <td style="padding:13px 16px;">
+                                <span style="background:#e8f0fe; color:#1a56db; border-radius:6px;
+                                             padding:3px 10px; font-size:12px;">
+                                    @item.MaHang
+                                </span>
+                            </td>
+                            <td style="padding:13px 16px;">
+                                @if (isDiemLiet)
+                                {
+                                    <span style="background:#fff1f0; color:#cf1322; border-radius:6px;
+                                                 padding:3px 10px; font-size:12px;">Có</span>
+                                }
+                                else
+                                {
+                                    <span style="background:#f0fdf4; color:#16a34a; border-radius:6px;
+                                                 padding:3px 10px; font-size:12px;">Không</span>
+                                }
+                            </td>
+                            <td style="padding:13px 16px; position:relative;">
+                                <button type="button"
+                                        class="btn btn-sm btn-light border-0 shadow-sm"
+                                        style="border-radius:10px; padding:4px 10px;"
+                                        onclick="toggleMenu(@item.MaCauHoi, this)">
+                                    ⋯
+                                </button>
+
+                                <div id="menu_@item.MaCauHoi"
+                                     style="display:none; position:absolute; right:0; top:70%; z-index:999;
+                                            background:#fff; border-radius:12px;
+                                            border:1px solid #eee;
+                                            box-shadow:0 8px 20px rgba(0,0,0,0.08);
+                                            min-width:170px; padding:6px;">
+
+                                    <!-- SỬA -->
+                                    <a href="@Url.Action("Edit", "CauHoi", new { id = item.MaCauHoi })"
+                                       style="display:flex; align-items:center; gap:8px;
+                                          padding:8px 12px; font-size:13.5px;
+                                          color:#333; text-decoration:none;
+                                          border-radius:8px;"
+                                       onmouseover="this.style.background='#f5f7fa'"
+                                       onmouseout="this.style.background='transparent'">
+                                        ✏ <span>Sửa</span>
+                                    </a>
+
+                                    <!-- XOÁ -->
+                                    <a href="@Url.Action("Delete", "CauHoi", new { id = item.MaCauHoi })"
+                                       onclick="return confirm('Bạn có chắc muốn xoá không?');"
+                                       style="display:flex; align-items:center; gap:8px;
+                                          padding:8px 12px; font-size:13.5px;
+                                          color:#e53935; text-decoration:none;
+                                          border-radius:8px;"
+                                       onmouseover="this.style.background='#fdecea'"
+                                       onmouseout="this.style.background='transparent'">
+                                        🗑 <span>Xoá</span>
+                                    </a>
+
+                                    <!-- DIVIDER -->
+                                    <div style="height:1px; background:#f0f0f0; margin:6px 0;"></div>
+
+                                    <!-- XEM LỰA CHỌN -->
+                                    <button type="button"
+                                            style="display:flex; align-items:center; gap:8px;
+                                             width:100%; padding:8px 12px;
+                                             font-size:13.5px; color:#1677ff;
+                                             background:none; border:none;
+                                             border-radius:8px; cursor:pointer;"
+                                            onmouseover="this.style.background='#e6f4ff'"
+                                            onmouseout="this.style.background='transparent'"
+                                            onclick='toggleMenu(@item.MaCauHoi, null); toggleOptions(@item.MaCauHoi, @Html.Raw(Json.Encode(item.NoiDung)))'>
+                                        👁️ <span>Xem lựa chọn</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        stt++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" style="text-align:center; padding:20px; color:#8e8e93;">
+                            Không có dữ liệu
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-center align-items-center gap-3 mt-4">
+        <button id="prevBtn" class="btn btn-sm"
+                style="background:white; border:1px solid #e0e0e0; border-radius:8px;
+                       color:#1c1c1e; padding:6px 16px; font-size:14px;">
+            ← Trước
+        </button>
+        <span id="pageInfo" style="color:#8e8e93; font-size:14px;"></span>
+        <button id="nextBtn" class="btn btn-sm"
+                style="background:white; border:1px solid #e0e0e0; border-radius:8px;
+                       color:#1c1c1e; padding:6px 16px; font-size:14px;">
+            Tiếp →
+        </button>
+        <div class="d-flex align-items-center gap-1">
+            <input type="number" id="goToPage" min="1" placeholder="Trang..."
+                   style="width:75px; border-radius:8px; border:1px solid #e0e0e0;
+                          font-size:14px; padding:5px 10px; text-align:center; outline:none;" />
+            <button onclick="goToPageFn()" class="btn btn-sm"
+                    style="background:#1c1c1e; color:white; border-radius:8px;
+                           font-size:14px; padding:6px 12px; border:none;">
+                Đến
+            </button>
+        </div>
+    </div>
+
+</div>
+
+@Html.Partial("Luachon")
+
+<script src="~/Scripts/CauHoi.js?v=@DateTime.Now.Ticks"></script>
+<script src="~/Scripts/LuaChonModal.js?v=@DateTime.Now.Ticks"></script>
+<script src="~/Scripts/Button.js?v=@DateTime.Now.Ticks"></script>

@@ -1,0 +1,222 @@
+﻿@{
+    ViewBag.Title = "Lịch sử làm bài";
+}
+
+<link rel="stylesheet" href="~/Content/LichSuThi.css" />
+
+<div class="ls-container">
+
+    <!-- HEADER NGOÀI -->
+    <div class="ls-header">
+        <a href="@Url.Action("Index", "ThiThu", new { area = "User" })" class="ls-btn-back">
+            ← Quay lại
+        </a>
+    </div>
+
+    <!-- CARD CHÍNH -->
+    <div class="ls-main">
+
+        <!-- Tiêu đề trong card -->
+        <div class="ls-card-head">
+            <div>
+                <h4>Lịch sử làm bài</h4>
+                <div class="sub" id="cardSub">Xem lại các bài thi đã làm</div>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="ls-stats">
+            <div class="ls-stat">
+                <div class="label">Tổng bài thi</div>
+                <div class="value" id="statTongBai">0</div>
+            </div>
+            <div class="ls-stat">
+                <div class="label">Đã đậu</div>
+                <div class="value green" id="statDau">0</div>
+            </div>
+            <div class="ls-stat">
+                <div class="label">Tỷ lệ đậu</div>
+                <div class="value" id="statTyLe">0%</div>
+            </div>
+            <div class="ls-stat">
+                <div class="label">Hạng thường thi</div>
+                <div class="value blue" id="statHang">--</div>
+            </div>
+        </div>
+
+        <!-- FILTER -->
+        <div class="ls-filter">
+            <span class="label">Lọc:</span>
+
+            <select id="filterHang" onchange="applyFilter()">
+                <option value="">Tất cả hạng</option>
+                <option value="A1">A1</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+            </select>
+
+            <select id="filterKetQua" onchange="applyFilter()">
+                <option value="">Tất cả kết quả</option>
+                <option value="dau">Đậu</option>
+                <option value="rot">Rớt</option>
+            </select>
+
+            <div class="info" id="filterInfo">Đang tải...</div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="ls-table-box">
+            <table class="ls-table">
+                <thead>
+                    <tr>
+                        <th>Mã</th>
+                        <th>Ngày thi</th>
+                        <th>Hạng</th>
+                        <th>Điểm</th>
+                        <th>Thời gian</th>
+                        <th>Kết quả</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="bangLichSu">
+                    <tr>
+                        <td colspan="7" class="ls-empty">Đang tải...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    var DATA = [];
+    var FILTERED = [];
+
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function formatDate(isoString) {
+        if (!isoString) return "--";
+        if (typeof isoString === "string" && isoString.indexOf("/Date(") === 0) {
+            var ms = parseInt(isoString.substr(6));
+            var d = new Date(ms);
+            return formatDateObj(d);
+        }
+        var d = new Date(isoString);
+        if (isNaN(d.getTime())) return "--";
+        return formatDateObj(d);
+    }
+
+    function formatDateObj(d) {
+        var dd = String(d.getDate()).padStart(2, "0");
+        var mm = String(d.getMonth() + 1).padStart(2, "0");
+        var yy = d.getFullYear();
+        var hh = String(d.getHours()).padStart(2, "0");
+        var mi = String(d.getMinutes()).padStart(2, "0");
+        return dd + "/" + mm + "/" + yy + " " + hh + ":" + mi;
+    }
+
+    function formatDuration(seconds) {
+        if (!seconds || seconds <= 0) return "--";
+        var m = Math.floor(seconds / 60);
+        var s = seconds % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        loadLichSu();
+    });
+
+    function loadLichSu() {
+        fetch("/User/LichSuThi/LayLichSu")
+            .then(function (res) { return res.json(); })
+            .then(function (resp) {
+                if (!resp.success) {
+                    showError(resp.message || "Không lấy được dữ liệu");
+                    return;
+                }
+
+                document.getElementById("statTongBai").innerText = resp.tongBai;
+                document.getElementById("statDau").innerText = resp.soBaiDau;
+                document.getElementById("statTyLe").innerText = resp.tyLeDau + "%";
+                document.getElementById("statHang").innerText = resp.hangThuongThi || "--";
+
+                DATA = resp.data || [];
+                FILTERED = DATA.slice();
+
+                document.getElementById("cardSub").innerText = DATA.length + " bài thi đã làm";
+
+                renderBang();
+            })
+            .catch(function () { showError("Lỗi kết nối"); });
+    }
+
+    function showError(msg) {
+        document.getElementById("bangLichSu").innerHTML =
+            '<tr><td colspan="7" class="ls-error">' + escapeHtml(msg) + '</td></tr>';
+    }
+
+    function applyFilter() {
+        var hang = document.getElementById("filterHang").value;
+        var kq = document.getElementById("filterKetQua").value;
+
+        FILTERED = DATA.filter(function (b) {
+            if (hang && b.TenHang !== hang) return false;
+            if (kq === "dau" && b.KetQua !== true) return false;
+            if (kq === "rot" && b.KetQua === true) return false;
+            return true;
+        });
+
+        renderBang();
+    }
+
+    function renderBang() {
+        var info = document.getElementById("filterInfo");
+        info.innerText = "Hiển thị " + FILTERED.length + " / " + DATA.length + " bài";
+
+        var tbody = document.getElementById("bangLichSu");
+
+        if (FILTERED.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" class="ls-empty">Chưa có bài thi nào</td></tr>';
+            return;
+        }
+
+        var html = "";
+        FILTERED.forEach(function (b) {
+            var rowClass = b.KetQua === true ? "" : "rot";
+            var kqHtml = "";
+
+            if (b.KetQua === true) {
+                kqHtml = '<span class="ls-tag-dau">● Đậu</span>';
+            } else if (b.SaiCauDiemLiet === true) {
+                kqHtml = '<span class="ls-tag-rot">● Rớt</span>'
+                    + '<span class="ls-tag-liet">sai câu liệt</span>';
+            } else {
+                kqHtml = '<span class="ls-tag-rot">● Rớt</span>';
+            }
+
+            var diemClass = b.KetQua === true ? "green" : "red";
+            var diem = (b.SoCauDung || 0) + "/" + (b.TongSoCau || 0);
+
+            html += '<tr class="' + rowClass + '">'
+                + '<td style="color:#8e8e93;">#' + b.MaBaiThi + '</td>'
+                + '<td>' + formatDate(b.ThoiDiemBatDau) + '</td>'
+                + '<td><span class="ls-tag-hang">' + escapeHtml(b.TenHang || "--") + '</span></td>'
+                + '<td><span class="ls-diem ' + diemClass + '">' + diem + '</span></td>'
+                + '<td style="color:#525252;">' + formatDuration(b.ThoiLuongLamBai) + '</td>'
+                + '<td>' + kqHtml + '</td>'
+                + '<td><a href="/User/LichSuThi/ChiTiet/' + b.MaBaiThi + '" class="ls-btn-detail">Xem chi tiết</a></td>'
+                + '</tr>';
+        });
+
+        tbody.innerHTML = html;
+    }
+</script>

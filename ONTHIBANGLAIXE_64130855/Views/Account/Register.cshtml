@@ -1,0 +1,117 @@
+﻿@model ONTHIBANGLAIXE_64130855.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container py-5" style="
+    background: linear-gradient(135deg, #e8f4fd 0%, #c8e6f8 50%, #a8d4f0 100%);
+    min-height: 100vh;
+    border-radius: 20px;">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <h3 class="text-center mb-4 fw-bold">Đăng ký tài khoản</h3>
+
+                    @if (ViewBag.Message != null)
+                    {
+                        <div class="alert alert-success text-center">
+                            @ViewBag.Message
+                        </div>
+                    }
+
+                    @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <!-- Tên -->
+                        <div class="mb-3 w-75 mx-auto">
+                            @Html.LabelFor(m => m.Name,"Họ Và Tên", new { @class = "form-label fw-semibold" })
+                            @Html.TextBoxFor(m => m.Name, new { @class = "form-control rounded-3", placeholder = "Nhập họ tên" })
+                            @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <!-- SĐT -->
+                        <div class="mb-3 w-75 mx-auto">
+                            @Html.LabelFor(m => m.Phone,"Số Điện Thoại", new { @class = "form-label fw-semibold" })
+                            @Html.TextBoxFor(m => m.Phone, new { @class = "form-control rounded-3", placeholder = "Nhập số điện thoại" })
+                            @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3 w-75 mx-auto">
+                            @Html.LabelFor(m => m.Email, new { @class = "form-label fw-semibold" })
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control rounded-3", placeholder = "Nhập email", type = "email" })
+                            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3 w-75 mx-auto">
+                            @Html.LabelFor(m => m.Password,"Mật Khẩu", new { @class = "form-label fw-semibold" })
+                            @Html.PasswordFor(m => m.Password, new { @class = "form-control rounded-3", placeholder = "Nhập mật khẩu" })
+                            <small class="d-block rounded-3 p-2 mt-1" style="background-color:#fff8e1; color:#856404;">
+                                <span class="d-block">✔ Ít nhất 8 ký tự</span>
+                                <span class="d-block">✔ Có ít nhất 1 chữ hoa</span>
+                                <span class="d-block">✔ Có ít nhất 1 ký tự đặc biệt <br />(vd: <strong>Abc@1234</strong>)</span>
+                            </small>
+                            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+
+                        <!-- Confirm -->
+                        <div class="mb-3 w-75 mx-auto">
+                            @Html.LabelFor(m => m.ConfirmPassword, "Nhập lại mật khẩu", new { @class = "form-label fw-semibold" })
+                            @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control rounded-3", placeholder = "Nhập lại mật khẩu" })
+                            @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <!-- Error -->
+                        <div class="text-danger mb-2 w-75 mx-auto">
+                            @Html.ValidationSummary(true)
+                        </div>
+
+                        <!-- Button -->
+                        <div class="w-75 mx-auto">
+                            <button type="submit" class="btn btn-primary rounded-3 fw-semibold w-100">
+                                Đăng ký
+                            </button>
+                        </div>
+
+                        <!-- Login -->
+                        <div class="text-center mt-3">
+                            <span class="text-muted">Đã có tài khoản? </span>
+                            <a href="@Url.Action("Login", "Account")" class="fw-semibold text-decoration-none">
+                                Đăng nhập
+                            </a>
+                        </div>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    if (document.getElementById("image_upload")) {
+        document.getElementById("image_upload").addEventListener("change", (event) => {
+            const [file] = event.target.files;
+            const imagePreview = document.getElementById("image_preview");
+            imagePreview.src = URL.createObjectURL(file);
+            imagePreview.onload = function () {
+                URL.revokeObjectURL(imagePreview.src);
+            };
+        });
+    }
+
+    const alert_error = document.getElementById("alert_error");
+    if (alert_error) {
+        window.setTimeout(function () {
+            $(".alert").fadeTo(500, 0).slideUp(500, function () {
+                $(this).remove();
+            });
+        }, 2000);
+    }
+</script>

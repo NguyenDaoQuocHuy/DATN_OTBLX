@@ -1,0 +1,540 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="ONTHI_BANGLAI_64130855Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="BAI_THI">
+    <Key>
+      <PropertyRef Name="MaBaiThi" />
+    </Key>
+    <Property Name="MaBaiThi" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MaNguoiDung" Type="Int32" Nullable="false" />
+    <Property Name="MaHang" Type="Int32" />
+    <Property Name="TenHang" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="ThoiDiemBatDau" Type="DateTime" Precision="3" />
+    <Property Name="ThoiDiemKetThuc" Type="DateTime" Precision="3" />
+    <Property Name="TongSoCau" Type="Int32" />
+    <Property Name="SoCauDung" Type="Int32" />
+    <Property Name="Diem" Type="Double" />
+    <Property Name="KetQua" Type="Boolean" />
+    <Property Name="SaiCauDiemLiet" Type="Boolean" />
+    <Property Name="ThoiLuongLamBai" Type="Int32" />
+    <NavigationProperty Name="HANG_BANG" Relationship="Self.FK_BAI_THI_HANG_BANG" FromRole="BAI_THI" ToRole="HANG_BANG" />
+    <NavigationProperty Name="CHI_TIET_BAI_THI" Relationship="Self.FK_CHITIET_BAITHI" FromRole="BAI_THI" ToRole="CHI_TIET_BAI_THI" />
+  </EntityType>
+  <EntityType Name="CAU_HOI">
+    <Key>
+      <PropertyRef Name="MaCauHoi" />
+    </Key>
+    <Property Name="MaCauHoi" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="NoiDung" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="HinhAnh" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="MaChuDe" Type="Int32" />
+    <Property Name="DoKho" Type="Int32" />
+    <Property Name="LaCauDiemLiet" Type="Boolean" />
+    <Property Name="MaHang" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="GiaiThich" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="TrangThai" Type="Boolean" />
+    <NavigationProperty Name="CHU_DE" Relationship="Self.FK_CAU_HOI_CHU_DE" FromRole="CAU_HOI" ToRole="CHU_DE" />
+    <NavigationProperty Name="CHI_TIET_BAI_THI" Relationship="Self.FK_CHITIET_CAUHOI" FromRole="CAU_HOI" ToRole="CHI_TIET_BAI_THI" />
+    <NavigationProperty Name="LUA_CHON" Relationship="Self.FK_LUA_CHON_CAU_HOI" FromRole="CAU_HOI" ToRole="LUA_CHON" />
+  </EntityType>
+  <EntityType Name="CHI_TIET_BAI_THI">
+    <Key>
+      <PropertyRef Name="MaChiTiet" />
+    </Key>
+    <Property Name="MaChiTiet" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MaBaiThi" Type="Int32" />
+    <Property Name="MaCauHoi" Type="Int32" />
+    <Property Name="MaLuaChon" Type="Int32" />
+    <Property Name="DungHaySai" Type="Boolean" />
+    <Property Name="ThoiGianLam" Type="Int32" />
+    <NavigationProperty Name="BAI_THI" Relationship="Self.FK_CHITIET_BAITHI" FromRole="CHI_TIET_BAI_THI" ToRole="BAI_THI" />
+    <NavigationProperty Name="CAU_HOI" Relationship="Self.FK_CHITIET_CAUHOI" FromRole="CHI_TIET_BAI_THI" ToRole="CAU_HOI" />
+    <NavigationProperty Name="LUA_CHON" Relationship="Self.FK_CHITIET_LUACHON" FromRole="CHI_TIET_BAI_THI" ToRole="LUA_CHON" />
+  </EntityType>
+  <EntityType Name="CHU_DE">
+    <Key>
+      <PropertyRef Name="MaChuDe" />
+    </Key>
+    <Property Name="MaChuDe" Type="Int32" Nullable="false" />
+    <Property Name="TenChuDe" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MoTa" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="MaHang" Type="Int32" />
+    <Property Name="TrangThai" Type="Boolean" />
+    <NavigationProperty Name="CAU_HOI" Relationship="Self.FK_CAU_HOI_CHU_DE" FromRole="CHU_DE" ToRole="CAU_HOI" />
+    <NavigationProperty Name="HANG_BANG" Relationship="Self.FK_CHU_DE_HANG_BANG" FromRole="CHU_DE" ToRole="HANG_BANG" />
+  </EntityType>
+  <EntityType Name="HANG_BANG">
+    <Key>
+      <PropertyRef Name="MaHang" />
+    </Key>
+    <Property Name="MaHang" Type="Int32" Nullable="false" />
+    <Property Name="TenHang" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MoTa" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="BAI_THI" Relationship="Self.FK_BAI_THI_HANG_BANG" FromRole="HANG_BANG" ToRole="BAI_THI" />
+    <NavigationProperty Name="CHU_DE" Relationship="Self.FK_CHU_DE_HANG_BANG" FromRole="HANG_BANG" ToRole="CHU_DE" />
+  </EntityType>
+  <EntityType Name="LUA_CHON">
+    <Key>
+      <PropertyRef Name="MaLuaChon" />
+    </Key>
+    <Property Name="MaLuaChon" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MaCauHoi" Type="Int32" />
+    <Property Name="NoiDung" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="LaDapAnDung" Type="Boolean" />
+    <Property Name="MoTa" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="TrangThai" Type="Boolean" />
+    <NavigationProperty Name="CAU_HOI" Relationship="Self.FK_LUA_CHON_CAU_HOI" FromRole="LUA_CHON" ToRole="CAU_HOI" />
+    <NavigationProperty Name="CHI_TIET_BAI_THI" Relationship="Self.FK_CHITIET_LUACHON" FromRole="LUA_CHON" ToRole="CHI_TIET_BAI_THI" />
+  </EntityType>
+  <EntityType Name="NGUOI_DUNG">
+    <Key>
+      <PropertyRef Name="MaNguoiDung" />
+    </Key>
+    <Property Name="MaNguoiDung" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="HoTen" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MatKhau" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Salt" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <Property Name="SoDienThoai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="NgayDangKy" Type="DateTime" Precision="3" />
+    <Property Name="TrangThai" Type="Boolean" />
+    <Property Name="VaiTro" Type="Byte" Nullable="false" />
+  </EntityType>
+  <Association Name="FK_BAI_THI_HANG_BANG">
+    <End Role="HANG_BANG" Type="Self.HANG_BANG" Multiplicity="0..1" />
+    <End Role="BAI_THI" Type="Self.BAI_THI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="HANG_BANG">
+        <PropertyRef Name="MaHang" />
+      </Principal>
+      <Dependent Role="BAI_THI">
+        <PropertyRef Name="MaHang" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CHITIET_BAITHI">
+    <End Role="BAI_THI" Type="Self.BAI_THI" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CHI_TIET_BAI_THI" Type="Self.CHI_TIET_BAI_THI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BAI_THI">
+        <PropertyRef Name="MaBaiThi" />
+      </Principal>
+      <Dependent Role="CHI_TIET_BAI_THI">
+        <PropertyRef Name="MaBaiThi" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CAU_HOI_CHU_DE">
+    <End Role="CHU_DE" Type="Self.CHU_DE" Multiplicity="0..1" />
+    <End Role="CAU_HOI" Type="Self.CAU_HOI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CHU_DE">
+        <PropertyRef Name="MaChuDe" />
+      </Principal>
+      <Dependent Role="CAU_HOI">
+        <PropertyRef Name="MaChuDe" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CHITIET_CAUHOI">
+    <End Role="CAU_HOI" Type="Self.CAU_HOI" Multiplicity="0..1" />
+    <End Role="CHI_TIET_BAI_THI" Type="Self.CHI_TIET_BAI_THI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CAU_HOI">
+        <PropertyRef Name="MaCauHoi" />
+      </Principal>
+      <Dependent Role="CHI_TIET_BAI_THI">
+        <PropertyRef Name="MaCauHoi" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LUA_CHON_CAU_HOI">
+    <End Role="CAU_HOI" Type="Self.CAU_HOI" Multiplicity="0..1" />
+    <End Role="LUA_CHON" Type="Self.LUA_CHON" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CAU_HOI">
+        <PropertyRef Name="MaCauHoi" />
+      </Principal>
+      <Dependent Role="LUA_CHON">
+        <PropertyRef Name="MaCauHoi" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CHITIET_LUACHON">
+    <End Role="LUA_CHON" Type="Self.LUA_CHON" Multiplicity="0..1" />
+    <End Role="CHI_TIET_BAI_THI" Type="Self.CHI_TIET_BAI_THI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LUA_CHON">
+        <PropertyRef Name="MaLuaChon" />
+      </Principal>
+      <Dependent Role="CHI_TIET_BAI_THI">
+        <PropertyRef Name="MaLuaChon" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CHU_DE_HANG_BANG">
+    <End Role="HANG_BANG" Type="Self.HANG_BANG" Multiplicity="0..1" />
+    <End Role="CHU_DE" Type="Self.CHU_DE" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="HANG_BANG">
+        <PropertyRef Name="MaHang" />
+      </Principal>
+      <Dependent Role="CHU_DE">
+        <PropertyRef Name="MaHang" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="ONTHI_BANGLAI_64130855Entities19" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="BAI_THI" EntityType="Self.BAI_THI" />
+    <EntitySet Name="CAU_HOI" EntityType="Self.CAU_HOI" />
+    <EntitySet Name="CHI_TIET_BAI_THI" EntityType="Self.CHI_TIET_BAI_THI" />
+    <EntitySet Name="CHU_DE" EntityType="Self.CHU_DE" />
+    <EntitySet Name="HANG_BANG" EntityType="Self.HANG_BANG" />
+    <EntitySet Name="LUA_CHON" EntityType="Self.LUA_CHON" />
+    <EntitySet Name="NGUOI_DUNG" EntityType="Self.NGUOI_DUNG" />
+    <AssociationSet Name="FK_BAI_THI_HANG_BANG" Association="Self.FK_BAI_THI_HANG_BANG">
+      <End Role="HANG_BANG" EntitySet="HANG_BANG" />
+      <End Role="BAI_THI" EntitySet="BAI_THI" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CHITIET_BAITHI" Association="Self.FK_CHITIET_BAITHI">
+      <End Role="BAI_THI" EntitySet="BAI_THI" />
+      <End Role="CHI_TIET_BAI_THI" EntitySet="CHI_TIET_BAI_THI" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CAU_HOI_CHU_DE" Association="Self.FK_CAU_HOI_CHU_DE">
+      <End Role="CHU_DE" EntitySet="CHU_DE" />
+      <End Role="CAU_HOI" EntitySet="CAU_HOI" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CHITIET_CAUHOI" Association="Self.FK_CHITIET_CAUHOI">
+      <End Role="CAU_HOI" EntitySet="CAU_HOI" />
+      <End Role="CHI_TIET_BAI_THI" EntitySet="CHI_TIET_BAI_THI" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LUA_CHON_CAU_HOI" Association="Self.FK_LUA_CHON_CAU_HOI">
+      <End Role="CAU_HOI" EntitySet="CAU_HOI" />
+      <End Role="LUA_CHON" EntitySet="LUA_CHON" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CHITIET_LUACHON" Association="Self.FK_CHITIET_LUACHON">
+      <End Role="LUA_CHON" EntitySet="LUA_CHON" />
+      <End Role="CHI_TIET_BAI_THI" EntitySet="CHI_TIET_BAI_THI" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CHU_DE_HANG_BANG" Association="Self.FK_CHU_DE_HANG_BANG">
+      <End Role="HANG_BANG" EntitySet="HANG_BANG" />
+      <End Role="CHU_DE" EntitySet="CHU_DE" />
+    </AssociationSet>
+    <FunctionImport Name="ADD_CauHoi" ReturnType="Collection(Decimal)">
+      <Parameter Name="NoiDung" Mode="In" Type="String" />
+      <Parameter Name="HinhAnh" Mode="In" Type="String" />
+      <Parameter Name="MaChuDe" Mode="In" Type="Int32" />
+      <Parameter Name="DoKho" Mode="In" Type="Int32" />
+      <Parameter Name="LaCauDiemLiet" Mode="In" Type="Boolean" />
+      <Parameter Name="MaHang" Mode="In" Type="String" />
+      <Parameter Name="GiaiThich" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="ADD_CHU_DE">
+      <Parameter Name="TenChuDe" Mode="In" Type="String" />
+      <Parameter Name="MoTa" Mode="In" Type="String" />
+      <Parameter Name="MaHang" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="ADD_LuaChon" ReturnType="Collection(Decimal)">
+      <Parameter Name="MaCauHoi" Mode="In" Type="Int32" />
+      <Parameter Name="NoiDung" Mode="In" Type="String" />
+      <Parameter Name="LaDapAnDung" Mode="In" Type="Boolean" />
+      <Parameter Name="MoTa" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="ADD_NguoiDung">
+      <Parameter Name="HoTen" Mode="In" Type="String" />
+      <Parameter Name="Email" Mode="In" Type="String" />
+      <Parameter Name="SoDienThoai" Mode="In" Type="String" />
+      <Parameter Name="VaiTro" Mode="In" Type="Byte" />
+    </FunctionImport>
+    <FunctionImport Name="DELETE_CauHoi">
+      <Parameter Name="MaCauHoi" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="DELETE_CHUDE">
+      <Parameter Name="MaChuDe" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="DELETE_LuaChon" ReturnType="Collection(Int32)">
+      <Parameter Name="MaLuaChon" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="DELETE_NguoiDung">
+      <Parameter Name="MaNguoiDung" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="EDIT_CauHoi" ReturnType="Collection(Int32)">
+      <Parameter Name="MaCauHoi" Mode="In" Type="Int32" />
+      <Parameter Name="NoiDung" Mode="In" Type="String" />
+      <Parameter Name="HinhAnh" Mode="In" Type="String" />
+      <Parameter Name="MaChuDe" Mode="In" Type="Int32" />
+      <Parameter Name="DoKho" Mode="In" Type="Int32" />
+      <Parameter Name="LaCauDiemLiet" Mode="In" Type="Boolean" />
+      <Parameter Name="MaHang" Mode="In" Type="String" />
+      <Parameter Name="GiaiThich" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="EDIT_CHUDE">
+      <Parameter Name="MaChuDe" Mode="In" Type="Int32" />
+      <Parameter Name="TenChuDe" Mode="In" Type="String" />
+      <Parameter Name="MoTa" Mode="In" Type="String" />
+      <Parameter Name="MaHang" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="EDIT_LuaChon" ReturnType="Collection(Int32)">
+      <Parameter Name="MaLuaChon" Mode="In" Type="Int32" />
+      <Parameter Name="NoiDung" Mode="In" Type="String" />
+      <Parameter Name="LaDapAnDung" Mode="In" Type="Boolean" />
+      <Parameter Name="MoTa" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="EDIT_NguoiDung">
+      <Parameter Name="MaNguoiDung" Mode="In" Type="Int32" />
+      <Parameter Name="HoTen" Mode="In" Type="String" />
+      <Parameter Name="Email" Mode="In" Type="String" />
+      <Parameter Name="SoDienThoai" Mode="In" Type="String" />
+      <Parameter Name="VaiTro" Mode="In" Type="Byte" />
+    </FunctionImport>
+    <FunctionImport Name="GET_250_CAU_A" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.GET_250_CAU_A_Result)" />
+    <FunctionImport Name="GET_600_CAU_B" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.GET_600_CAU_B_Result)" />
+    <FunctionImport Name="GET_CAU_HOI_THEO_CHU_DE" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.GET_CAU_HOI_THEO_CHU_DE_Result)">
+      <Parameter Name="MaChuDe" Mode="In" Type="Int32" />
+      <Parameter Name="Hang" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="GET_CauHoi" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.GET_CauHoi_Result)">
+      <Parameter Name="MaCauHoi" Mode="In" Type="Int32" />
+      <Parameter Name="MaChuDe" Mode="In" Type="Int32" />
+      <Parameter Name="MaHang" Mode="In" Type="String" />
+      <Parameter Name="DoKho" Mode="In" Type="Int32" />
+      <Parameter Name="LaCauDiemLiet" Mode="In" Type="Boolean" />
+    </FunctionImport>
+    <FunctionImport Name="GET_CauHoiTheoID" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.GET_CauHoiTheoID_Result)">
+      <Parameter Name="MaCauHoi" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="GET_CHI_TIET_BAI_THI" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.GET_CHI_TIET_BAI_THI_Result)">
+      <Parameter Name="MaBaiThi" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="GET_CHUDE" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.GET_CHUDE_Result)">
+      <Parameter Name="MaChuDe" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="GET_DE_THI_25_CAU_A" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.GET_DE_THI_25_CAU_A_Result)" />
+    <FunctionImport Name="GET_DE_THI_30_CAU_B" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.GET_DE_THI_30_CAU_B_Result)" />
+    <FunctionImport Name="GET_DEM_CAU_THEO_CHU_DE" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.GET_DEM_CAU_THEO_CHU_DE_Result)">
+      <Parameter Name="Hang" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="GET_LICH_SU_USER" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.GET_LICH_SU_USER_Result)">
+      <Parameter Name="MaNguoiDung" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="GET_LuaChon" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.GET_LuaChon_Result)">
+      <Parameter Name="MaCauHoi" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="GET_NguoiDung" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.GET_NguoiDung_Result)">
+      <Parameter Name="VaiTro" Mode="In" Type="Byte" />
+    </FunctionImport>
+    <FunctionImport Name="INSERT_BAI_THI" ReturnType="Collection(Decimal)">
+      <Parameter Name="MaNguoiDung" Mode="In" Type="Int32" />
+      <Parameter Name="MaHang" Mode="In" Type="Int32" />
+      <Parameter Name="ThoiDiemBatDau" Mode="In" Type="DateTime" />
+      <Parameter Name="ThoiDiemKetThuc" Mode="In" Type="DateTime" />
+      <Parameter Name="TongSoCau" Mode="In" Type="Int32" />
+      <Parameter Name="SoCauDung" Mode="In" Type="Int32" />
+      <Parameter Name="Diem" Mode="In" Type="Double" />
+      <Parameter Name="KetQua" Mode="In" Type="Boolean" />
+      <Parameter Name="SaiCauDiemLiet" Mode="In" Type="Boolean" />
+    </FunctionImport>
+    <FunctionImport Name="LayCauDiemLiet" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.LayCauDiemLiet_Result)">
+      <Parameter Name="MaHang" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="LayCauDiemLiet_A" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.LayCauDiemLiet_A_Result)" />
+    <FunctionImport Name="LayCauDiemLiet_B" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.LayCauDiemLiet_B_Result)" />
+    <FunctionImport Name="LayCauHoiTheoChuDe" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.LayCauHoiTheoChuDe_Result)">
+      <Parameter Name="MaChuDe" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="LayTatCaCauHoiTheoHang" ReturnType="Collection(ONTHI_BANGLAI_64130855Model.LayTatCaCauHoiTheoHang_Result)">
+      <Parameter Name="MaHang" Mode="In" Type="String" />
+    </FunctionImport>
+  </EntityContainer>
+  <ComplexType Name="GET_250_CAU_A_Result">
+    <Property Type="Int32" Name="MaCauHoi" Nullable="false" />
+    <Property Type="String" Name="NoiDung" Nullable="false" />
+    <Property Type="String" Name="HinhAnh" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="MaChuDe" Nullable="true" />
+    <Property Type="Int32" Name="DoKho" Nullable="true" />
+    <Property Type="Boolean" Name="LaCauDiemLiet" Nullable="true" />
+    <Property Type="String" Name="MaHang" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="GiaiThich" Nullable="true" />
+    <Property Type="Boolean" Name="TrangThai" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GET_600_CAU_B_Result">
+    <Property Type="Int32" Name="MaCauHoi" Nullable="false" />
+    <Property Type="String" Name="NoiDung" Nullable="false" />
+    <Property Type="String" Name="HinhAnh" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="MaChuDe" Nullable="true" />
+    <Property Type="Boolean" Name="LaCauDiemLiet" Nullable="true" />
+    <Property Type="String" Name="GiaiThich" Nullable="true" />
+    <Property Type="String" Name="MaHang" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="DoKho" Nullable="true" />
+    <Property Type="Boolean" Name="TrangThai" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GET_CAU_HOI_THEO_CHU_DE_Result">
+    <Property Type="Int32" Name="MaCauHoi" Nullable="false" />
+    <Property Type="String" Name="NoiDung" Nullable="false" />
+    <Property Type="String" Name="HinhAnh" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="MaChuDe" Nullable="true" />
+    <Property Type="Boolean" Name="LaCauDiemLiet" Nullable="true" />
+    <Property Type="String" Name="GiaiThich" Nullable="true" />
+    <Property Type="String" Name="MaHang" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="DoKho" Nullable="true" />
+    <Property Type="Boolean" Name="TrangThai" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GET_CauHoi_Result">
+    <Property Type="Int32" Name="MaCauHoi" Nullable="false" />
+    <Property Type="String" Name="NoiDung" Nullable="false" />
+    <Property Type="String" Name="HinhAnh" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="MaChuDe" Nullable="true" />
+    <Property Type="Int32" Name="DoKho" Nullable="true" />
+    <Property Type="Boolean" Name="LaCauDiemLiet" Nullable="true" />
+    <Property Type="String" Name="MaHang" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="GiaiThich" Nullable="true" />
+    <Property Type="Boolean" Name="TrangThai" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GET_CauHoiTheoID_Result">
+    <Property Type="Int32" Name="MaCauHoi" Nullable="false" />
+    <Property Type="String" Name="NoiDung" Nullable="false" />
+    <Property Type="String" Name="HinhAnh" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="MaChuDe" Nullable="true" />
+    <Property Type="Int32" Name="DoKho" Nullable="true" />
+    <Property Type="Boolean" Name="LaCauDiemLiet" Nullable="true" />
+    <Property Type="String" Name="MaHang" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="GiaiThich" Nullable="true" />
+    <Property Type="Int32" Name="MaLuaChon" Nullable="false" />
+    <Property Type="String" Name="LuaChon" Nullable="false" MaxLength="500" />
+    <Property Type="Boolean" Name="LaDapAnDung" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GET_CHI_TIET_BAI_THI_Result">
+    <Property Type="Int32" Name="MaChiTiet" Nullable="false" />
+    <Property Type="Int32" Name="MaBaiThi" Nullable="true" />
+    <Property Type="Int32" Name="MaCauHoi" Nullable="true" />
+    <Property Type="Int32" Name="MaLuaChonDaChon" Nullable="true" />
+    <Property Type="Boolean" Name="DungHaySai" Nullable="true" />
+    <Property Type="Int32" Name="ThoiGianLam" Nullable="true" />
+    <Property Type="String" Name="NoiDungCauHoi" Nullable="false" />
+    <Property Type="String" Name="HinhAnh" Nullable="true" MaxLength="500" />
+    <Property Type="Boolean" Name="LaCauDiemLiet" Nullable="true" />
+    <Property Type="String" Name="GiaiThich" Nullable="true" />
+    <Property Type="Int32" Name="MaChuDe" Nullable="true" />
+    <Property Type="String" Name="TenChuDe" Nullable="true" MaxLength="200" />
+  </ComplexType>
+  <ComplexType Name="GET_CHUDE_Result">
+    <Property Type="Int32" Name="MaChuDe" Nullable="false" />
+    <Property Type="String" Name="TenChuDe" Nullable="false" MaxLength="200" />
+    <Property Type="String" Name="MoTa" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="MaHang" Nullable="true" />
+    <Property Type="Boolean" Name="TrangThai" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GET_DE_THI_25_CAU_A_Result">
+    <Property Type="Int32" Name="MaCauHoi" Nullable="false" />
+    <Property Type="String" Name="NoiDung" Nullable="false" />
+    <Property Type="String" Name="HinhAnh" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="MaChuDe" Nullable="true" />
+    <Property Type="Int32" Name="DoKho" Nullable="true" />
+    <Property Type="Boolean" Name="LaCauDiemLiet" Nullable="true" />
+    <Property Type="String" Name="MaHang" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="GiaiThich" Nullable="true" />
+    <Property Type="Boolean" Name="TrangThai" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GET_DE_THI_30_CAU_B_Result">
+    <Property Type="Int32" Name="MaCauHoi" Nullable="false" />
+    <Property Type="String" Name="NoiDung" Nullable="false" />
+    <Property Type="String" Name="HinhAnh" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="MaChuDe" Nullable="true" />
+    <Property Type="Int32" Name="DoKho" Nullable="true" />
+    <Property Type="Boolean" Name="LaCauDiemLiet" Nullable="true" />
+    <Property Type="String" Name="MaHang" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="GiaiThich" Nullable="true" />
+    <Property Type="Boolean" Name="TrangThai" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GET_DEM_CAU_THEO_CHU_DE_Result">
+    <Property Type="Int32" Name="MaChuDe" Nullable="false" />
+    <Property Type="String" Name="TenChuDe" Nullable="false" MaxLength="200" />
+    <Property Type="String" Name="MoTa" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="SoCau" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GET_LICH_SU_USER_Result">
+    <Property Type="Int32" Name="MaBaiThi" Nullable="false" />
+    <Property Type="Int32" Name="MaNguoiDung" Nullable="false" />
+    <Property Type="Int32" Name="MaHang" Nullable="true" />
+    <Property Type="String" Name="TenHang" Nullable="true" MaxLength="10" />
+    <Property Type="DateTime" Name="ThoiDiemBatDau" Nullable="true" Precision="23" />
+    <Property Type="DateTime" Name="ThoiDiemKetThuc" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="TongSoCau" Nullable="true" />
+    <Property Type="Int32" Name="SoCauDung" Nullable="true" />
+    <Property Type="Double" Name="Diem" Nullable="true" />
+    <Property Type="Boolean" Name="KetQua" Nullable="true" />
+    <Property Type="Boolean" Name="SaiCauDiemLiet" Nullable="true" />
+    <Property Type="Int32" Name="ThoiLuongLamBai" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GET_LuaChon_Result">
+    <Property Type="Int32" Name="MaLuaChon" Nullable="false" />
+    <Property Type="Int32" Name="MaCauHoi" Nullable="true" />
+    <Property Type="String" Name="NoiDung" Nullable="false" MaxLength="500" />
+    <Property Type="Boolean" Name="LaDapAnDung" Nullable="true" />
+    <Property Type="String" Name="MoTa" Nullable="true" MaxLength="255" />
+    <Property Type="Boolean" Name="TrangThai" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GET_NguoiDung_Result">
+    <Property Type="Int32" Name="MaNguoiDung" Nullable="false" />
+    <Property Type="String" Name="HoTen" Nullable="false" MaxLength="150" />
+    <Property Type="String" Name="Email" Nullable="false" MaxLength="150" />
+    <Property Type="String" Name="MatKhau" Nullable="false" MaxLength="255" />
+    <Property Type="String" Name="Salt" Nullable="true" MaxLength="255" />
+    <Property Type="String" Name="SoDienThoai" Nullable="true" MaxLength="20" />
+    <Property Type="DateTime" Name="NgayDangKy" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="TrangThai" Nullable="true" />
+    <Property Type="Byte" Name="VaiTro" Nullable="false" />
+  </ComplexType>
+  <ComplexType Name="LayCauDiemLiet_Result">
+    <Property Type="Int32" Name="MaCauHoi" Nullable="false" />
+    <Property Type="String" Name="CauHoi" Nullable="false" />
+    <Property Type="String" Name="HinhAnh" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="MaChuDe" Nullable="true" />
+    <Property Type="Boolean" Name="LaCauDiemLiet" Nullable="true" />
+    <Property Type="String" Name="GiaiThich" Nullable="true" />
+    <Property Type="String" Name="MaHang" Nullable="true" MaxLength="50" />
+  </ComplexType>
+  <ComplexType Name="LayCauDiemLiet_A_Result">
+    <Property Type="Int32" Name="MaCauHoi" Nullable="false" />
+    <Property Type="String" Name="NoiDung" Nullable="false" />
+    <Property Type="String" Name="HinhAnh" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="MaChuDe" Nullable="true" />
+    <Property Type="Boolean" Name="LaCauDiemLiet" Nullable="true" />
+    <Property Type="String" Name="GiaiThich" Nullable="true" />
+    <Property Type="String" Name="MaHang" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="DoKho" Nullable="true" />
+    <Property Type="Boolean" Name="TrangThai" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="LayCauDiemLiet_B_Result">
+    <Property Type="Int32" Name="MaCauHoi" Nullable="false" />
+    <Property Type="String" Name="NoiDung" Nullable="false" />
+    <Property Type="String" Name="HinhAnh" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="MaChuDe" Nullable="true" />
+    <Property Type="Boolean" Name="LaCauDiemLiet" Nullable="true" />
+    <Property Type="String" Name="GiaiThich" Nullable="true" />
+    <Property Type="String" Name="MaHang" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="DoKho" Nullable="true" />
+    <Property Type="Boolean" Name="TrangThai" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="LayCauHoiTheoChuDe_Result">
+    <Property Type="Int32" Name="MaCauHoi" Nullable="false" />
+    <Property Type="String" Name="CauHoi" Nullable="false" />
+    <Property Type="String" Name="HinhAnh" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="DoKho" Nullable="true" />
+    <Property Type="Boolean" Name="LaCauDiemLiet" Nullable="true" />
+    <Property Type="String" Name="MaHang" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="GiaiThich" Nullable="true" />
+    <Property Type="Int32" Name="MaChuDe" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="LayTatCaCauHoiTheoHang_Result">
+    <Property Type="Int32" Name="MaCauHoi" Nullable="false" />
+    <Property Type="String" Name="CauHoi" Nullable="false" />
+    <Property Type="String" Name="HinhAnh" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="MaChuDe" Nullable="true" />
+    <Property Type="Boolean" Name="LaCauDiemLiet" Nullable="true" />
+    <Property Type="String" Name="GiaiThich" Nullable="true" />
+    <Property Type="String" Name="MaHang" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="DoKho" Nullable="true" />
+  </ComplexType>
+</Schema>

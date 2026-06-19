@@ -1,0 +1,159 @@
+﻿@model ONTHIBANGLAIXE_64130855.Models.NGUOI_DUNG
+@{
+    ViewBag.Title = "EDIT";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    /* Force tất cả input/select trong form Edit này rộng 100% */
+    .edit-user-form input,
+    .edit-user-form select,
+    .edit-user-form .form-control,
+    .edit-user-form .form-select {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .edit-user-form .form-control,
+    .edit-user-form .form-select {
+        display: block !important;
+    }
+    /* QUAN TRỌNG: input-group phải là flex để icon nằm cùng dòng */
+    .edit-user-form .input-group {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+    }
+
+        .edit-user-form .input-group > .form-control {
+            flex: 1 1 auto !important;
+            width: 1% !important;
+        }
+</style>
+</style>
+<div style="background: linear-gradient(135deg, #e8f4fd 0%, #c8e6f8 50%, #a8d4f0 100%); min-height: 100vh; padding: 40px 20px;">
+    <div class="d-flex justify-content-center">
+        <div class="edit-user-form" style="background: white; border-radius:16px; padding:28px; width: 100%; max-width: 600px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+            <!-- Header -->
+            <div class="mb-4">
+                <h4 class="fw-bold mb-1" style="color:#1c1c1e;">Sửa người dùng</h4>
+                <span style="color:#8e8e93; font-size:14px;">Cập nhật thông tin tài khoản</span>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger rounded-3 mb-4">
+                    @Html.ValidationSummary()
+                </div>
+            }
+
+            @using (Html.BeginForm("Edit", "NguoiDung", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.MaNguoiDung)
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="font-size:14px; color:#3a3a3c;">Họ tên</label>
+                    @Html.TextBoxFor(m => m.HoTen, new { @class = "form-control rounded-3", placeholder = "Nhập họ tên" })
+                    @Html.ValidationMessageFor(m => m.HoTen, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="font-size:14px; color:#3a3a3c;">Email</label>
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control rounded-3", placeholder = "Nhập email" })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="font-size:14px; color:#3a3a3c;">Số điện thoại</label>
+                    @Html.TextBoxFor(m => m.SoDienThoai, new { @class = "form-control rounded-3", placeholder = "Nhập số điện thoại" })
+                    @Html.ValidationMessageFor(m => m.SoDienThoai, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="font-size:14px; color:#3a3a3c;">Vai trò</label>
+                    @Html.DropDownListFor(m => m.VaiTro,
+                        new SelectList(new[]
+                        {
+                            new { Value = 0, Text = "User" },
+                            new { Value = 1, Text = "Admin" }
+                        }, "Value", "Text", Model.VaiTro),
+                        "-- Chọn vai trò --",
+                        new { @class = "form-select rounded-3" })
+                    @Html.ValidationMessageFor(m => m.VaiTro, "", new { @class = "text-danger small" })
+                </div>
+
+                <!-- Mật khẩu hiện tại -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="font-size:14px; color:#3a3a3c;">
+                        Mật khẩu hiện tại
+                    </label>
+                    <div class="input-group">
+                        <input type="password" id="currentPassword"
+                               value="@Model.MatKhau"
+                               readonly
+                               class="form-control rounded-start-3"
+                               style="background:#f8f8f8; border-right:none;" />
+                        <span class="input-group-text rounded-end-3"
+                              onclick="togglePassword('currentPassword', this.querySelector('i'))"
+                              style="background:#f8f8f8; cursor:pointer; border-left:none;">
+                            <i class="fas fa-eye" style="color:#8e8e93;"></i>
+                        </span>
+                    </div>
+                    <small class="text-muted" style="font-size:12px;">
+                        <i class="fas fa-info-circle"></i> Click vào icon mắt để xem mật khẩu
+                    </small>
+                </div>
+
+                <!-- Đổi mật khẩu mới -->
+                <div class="mb-4">
+                    <label class="form-label fw-semibold" style="font-size:14px; color:#3a3a3c;">
+                        Đổi mật khẩu mới <span class="text-muted" style="font-weight:normal; font-size:12px;">(để trống nếu không đổi)</span>
+                    </label>
+                    <div class="input-group">
+                        <input type="password" name="MatKhauMoi" id="newPassword"
+                               placeholder="Nhập mật khẩu mới cho người dùng"
+                               minlength="6"
+                               class="form-control rounded-start-3"
+                               style="border-right:none;" />
+                        <span class="input-group-text rounded-end-3"
+                              onclick="togglePassword('newPassword', this.querySelector('i'))"
+                              style="background:white; cursor:pointer; border-left:none;">
+                            <i class="fas fa-eye" style="color:#8e8e93;"></i>
+                        </span>
+                    </div>
+                    <small class="text-warning" style="font-size:12px;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Sau khi đổi, người dùng cần đăng nhập lại bằng mật khẩu mới
+                    </small>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn fw-semibold"
+                            style="background: linear-gradient(135deg, #1a3a5c, #2e86ab); color:white; border-radius:10px; padding:8px 24px; border:none; font-size:14px;">
+                        Lưu thay đổi
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn"
+                       style="background:#f5f5f5; color:#1c1c1e; border-radius:10px; padding:8px 20px; border:none; font-size:14px;">
+                        Huỷ
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePassword(inputId, icon) {
+        var input = document.getElementById(inputId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
+</script>

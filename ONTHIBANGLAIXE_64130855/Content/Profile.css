@@ -1,0 +1,599 @@
+﻿/* ============================================ */
+/* PROFILE PAGE - TÀI KHOẢN CỦA TÔI               */
+/* ============================================ */
+
+.tk-page {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.tk-page-header {
+    margin-bottom: 24px;
+}
+
+    .tk-page-header h1 {
+        font-size: 28px;
+        font-weight: 800;
+        margin: 0 0 6px 0;
+        color: #1e293b;
+    }
+
+    .tk-page-header p {
+        color: #64748b;
+        font-size: 14px;
+        margin: 0;
+    }
+
+/* === ALERTS === */
+.tk-alert {
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.tk-alert-success {
+    background: #f0fdf4;
+    color: #15803d;
+    border-left: 4px solid #10b981;
+}
+
+.tk-alert-error {
+    background: #fef2f2;
+    color: #dc2626;
+    border-left: 4px solid #ef4444;
+}
+
+/* === LAYOUT === */
+.tk-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    .tk-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* === SIDEBAR === */
+.tk-sidebar {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e0e7ff;
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.06);
+    overflow: hidden;
+    position: sticky;
+    top: 20px;
+}
+
+.tk-profile-card {
+    padding: 28px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    color: white;
+}
+
+.tk-profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: white;
+    color: #3b82f6;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 32px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.tk-profile-name {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.tk-profile-email {
+    font-size: 12px;
+    opacity: 0.85;
+    word-break: break-all;
+}
+
+.tk-rank-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 12px;
+    letter-spacing: 0.5px;
+    background: #fbbf24;
+    color: #78350f;
+}
+
+    .tk-rank-badge.gioi {
+        background: #fbbf24;
+        color: #78350f;
+    }
+
+    .tk-rank-badge.kha {
+        background: #10b981;
+        color: white;
+    }
+
+    .tk-rank-badge.tb {
+        background: #f59e0b;
+        color: white;
+    }
+
+    .tk-rank-badge.yeu {
+        background: #ef4444;
+        color: white;
+    }
+
+/* Tabs sidebar */
+.tk-tabs {
+    padding: 12px 0;
+}
+
+.tk-tab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 22px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+    .tk-tab:hover {
+        background: #f8fafc;
+        color: #3b82f6;
+        text-decoration: none;
+    }
+
+    .tk-tab.active {
+        background: linear-gradient(90deg, #eff6ff, transparent);
+        color: #3b82f6;
+        border-left-color: #3b82f6;
+        font-weight: 600;
+    }
+
+    .tk-tab i {
+        width: 18px;
+        text-align: center;
+    }
+
+.tk-badge-count {
+    margin-left: auto;
+    background: #ef4444;
+    color: white;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.tk-sidebar-footer {
+    padding: 14px 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.tk-logout-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #dc2626;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+    .tk-logout-link:hover {
+        color: #b91c1c;
+        text-decoration: none;
+    }
+
+/* === MAIN CONTENT === */
+.tk-content {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid #e0e7ff;
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.06);
+}
+
+.tk-section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+    color: #1e293b;
+}
+
+.tk-section-desc {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0 0 24px 0;
+}
+
+/* === FORM === */
+.tk-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+    .tk-form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tk-form-group {
+    margin-bottom: 16px;
+}
+
+    .tk-form-group label {
+        display: block;
+        font-size: 13px;
+        color: #475569;
+        margin-bottom: 6px;
+        font-weight: 600;
+    }
+
+.tk-required {
+    color: #ef4444;
+}
+
+.tk-input-wrap {
+    position: relative;
+}
+
+.tk-input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.tk-form-group input {
+    width: 100%;
+    padding: 11px 14px 11px 40px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.2s;
+    background: white;
+    box-sizing: border-box;
+}
+
+    .tk-form-group input:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .tk-form-group input[readonly] {
+        background: #f8fafc;
+        color: #64748b;
+        cursor: not-allowed;
+    }
+
+.tk-hint {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+.tk-eye-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+    .tk-eye-toggle:hover {
+        color: #3b82f6;
+    }
+
+/* === STRENGTH BAR === */
+.tk-strength-bar {
+    height: 5px;
+    background: #e2e8f0;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 8px;
+    position: relative;
+}
+
+.tk-strength-fill {
+    height: 100%;
+    width: 0%;
+    background: #ef4444;
+    transition: all 0.3s;
+}
+
+.tk-strength-text {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.tk-match-text {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 16px;
+}
+
+/* === BUTTONS === */
+.tk-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.tk-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    text-decoration: none;
+}
+
+.tk-btn-secondary {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+    .tk-btn-secondary:hover {
+        background: #e2e8f0;
+        color: #1e293b;
+        text-decoration: none;
+    }
+
+.tk-btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: white;
+}
+
+    .tk-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        color: white;
+        text-decoration: none;
+    }
+
+/* === INFO BOX === */
+.tk-info-box {
+    background: linear-gradient(135deg, #eff6ff, #faf5ff);
+    border: 1px solid #c7d2fe;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+    .tk-info-box i {
+        color: #3b82f6;
+        font-size: 18px;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+.tk-info-box-text {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+    .tk-info-box-text strong {
+        color: #1e293b;
+    }
+
+/* === TAB CON (STATS) === */
+.sub-tabs {
+    display: flex;
+    gap: 8px;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    width: fit-content;
+    flex-wrap: wrap;
+}
+
+.sub-tab {
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+    .sub-tab:hover {
+        color: #3b82f6;
+    }
+
+    .sub-tab.active {
+        background: white;
+        color: #3b82f6;
+        box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+    }
+
+    .sub-tab .badge-count {
+        background: #e0e7ff;
+        color: #3b82f6;
+        padding: 1px 6px;
+        border-radius: 10px;
+        font-size: 11px;
+    }
+
+    .sub-tab.active .badge-count {
+        background: #3b82f6;
+        color: white;
+    }
+
+/* === STAT CARDS === */
+.stats-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 768px) {
+    .stats-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #f0f9ff, #faf5ff);
+    padding: 18px 12px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e0e7ff;
+}
+
+.stat-icon {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.stat-number {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+/* === RANK INFO === */
+.rank-info {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #78350f;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    .rank-info strong {
+        font-size: 16px;
+    }
+
+/* === AI BOX === */
+.tk-ai-box {
+    background: linear-gradient(135deg, #ecfeff, #eff6ff);
+    border: 1px solid #a5f3fc;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+    display: flex;
+    gap: 14px;
+}
+
+.tk-ai-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.tk-ai-text {
+    flex: 1;
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+    .tk-ai-text strong {
+        color: #0e7490;
+    }
+
+    .tk-ai-text .highlight {
+        color: #10b981;
+        font-weight: 700;
+    }
+
+/* === EMPTY STATE === */
+.tk-empty-state {
+    background: #f8fafc;
+    padding: 40px 20px;
+    border-radius: 12px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+    .tk-empty-state i {
+        font-size: 24px;
+        color: #cbd5e1;
+        margin-right: 8px;
+    }
+
+#tab-password .tk-input-wrap,
+#tab-password .tk-input-wrap input,
+#tab-password .tk-strength-bar,
+#tab-password .tk-match-text {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#tab-password .tk-form-group {
+    width: 100%;
+    max-width: 100%;
+}

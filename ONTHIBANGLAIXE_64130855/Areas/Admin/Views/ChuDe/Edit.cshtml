@@ -1,0 +1,89 @@
+﻿@using ONTHIBANGLAIXE_64130855.Models;
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+@model CHU_DE
+<style>
+    .edit-chude-form input,
+    .edit-chude-form select,
+    .edit-chude-form textarea,
+    .edit-chude-form .form-control,
+    .edit-chude-form .form-select {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: block !important;
+    }
+</style>
+<div style="
+    background: linear-gradient(135deg, #e8f4fd 0%, #c8e6f8 50%, #a8d4f0 100%);
+    min-height:100vh;
+    padding:40px 20px;">
+    <div class="d-flex justify-content-center">
+        <div class="edit-chude-form" style="
+            background:white;
+            border-radius:16px;
+            padding:28px;
+            width:100%;
+            max-width:600px;
+            box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+            <!-- Header -->
+            <div class="mb-4">
+                <h4 class="fw-bold mb-1" style="color:#1c1c1e;">Chỉnh sửa chủ đề</h4>
+                <span style="color:#8e8e93; font-size:14px;">Cập nhật thông tin chủ đề</span>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger rounded-3 mb-4">
+                    @Html.ValidationSummary()
+                </div>
+            }
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.MaChuDe)
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="font-size:14px; color:#3a3a3c;">Tên chủ đề</label>
+                    @Html.TextBoxFor(m => m.TenChuDe, new { @class = "form-control rounded-3", placeholder = "Nhập tên chủ đề" })
+                    @Html.ValidationMessageFor(m => m.TenChuDe, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="font-size:14px; color:#3a3a3c;">Mô tả</label>
+                    @Html.TextAreaFor(m => m.MoTa, new { @class = "form-control rounded-3", placeholder = "Nhập mô tả", rows = "3" })
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold" style="font-size:14px; color:#3a3a3c;">Hạng bằng</label>
+                    @Html.DropDownListFor(m => m.MaHang,
+                        new SelectList(new[]
+                        {
+                            new { Value = 1, Text = "A1 - Xe máy ≤125cc" },
+                            new { Value = 2, Text = "A - Xe máy >125cc" },
+                            new { Value = 3, Text = "B - Ô tô đến 9 chỗ" }
+                        }, "Value", "Text", Model.MaHang),
+                        "-- Chọn hạng bằng --",
+                        new { @class = "form-select rounded-3" })
+                    @Html.ValidationMessageFor(m => m.MaHang, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn fw-semibold"
+                            style="background: linear-gradient(135deg, #1a3a5c, #2e86ab);
+                                   color:white; border-radius:10px; padding:8px 24px;
+                                   border:none; font-size:14px;">
+                        Cập nhật
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn"
+                       style="background:#f5f5f5; color:#1c1c1e; border-radius:10px;
+                              padding:8px 20px; border:none; font-size:14px;">
+                        Huỷ
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

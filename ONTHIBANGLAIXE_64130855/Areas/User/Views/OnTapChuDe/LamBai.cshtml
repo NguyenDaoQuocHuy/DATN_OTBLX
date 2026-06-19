@@ -1,0 +1,352 @@
+﻿@{
+    var maChuDe = ViewBag.MaChuDe;
+    var hang = ViewBag.Hang as string;
+    var tenChuDe = ViewBag.TenChuDe as string;
+    ViewBag.Title = "Ôn tập - " + tenChuDe;
+}
+
+<div style="max-width:1200px; margin:0 auto; padding:20px;">
+
+    <!-- THANH ĐẦU -->
+    <div style="display:flex; justify-content:space-between; align-items:center;
+                padding:14px 18px; background:white; border:1px solid #f0f0f0;
+                border-radius:12px; margin-bottom:14px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+            <a href="@Url.Action("Index", "ThiThu", new { area = "User" })"
+               style="background:#f5f5f5; color:#1c1c1e; padding:6px 12px;
+                      border-radius:8px; text-decoration:none; font-size:12.5px;
+                      font-weight:500;">
+                ← Quay lại
+            </a>
+            <span style="background:#e6f4ff; color:#1677ff;
+                         padding:6px 14px; border-radius:8px;
+                         font-size:14px; font-weight:600;">
+                Chương @maChuDe · Hạng @hang
+            </span>
+            <div>
+                <p style="font-size:14px; font-weight:600; margin:0; color:#1c1c1e;">
+                    @tenChuDe
+                </p>
+                <p style="font-size:11.5px; color:#8e8e93; margin:1px 0 0;" id="metaInfo">
+                    Đang tải...
+                </p>
+            </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+            <div style="width:160px; height:6px; background:#f0f0f0; border-radius:4px; overflow:hidden;">
+                <div id="progressBar" style="background:#1677ff; height:100%; width:0%; transition:width 0.3s;"></div>
+            </div>
+            <span style="font-size:12px; color:#8e8e93;" id="progressText">0%</span>
+        </div>
+    </div>
+
+    <!-- LAYOUT 2 CỘT -->
+    <div style="display:grid; grid-template-columns:1fr 280px; gap:14px;">
+
+        <div>
+            <div id="cauHoiContainer" style="background:white; border:1px solid #f0f0f0;
+                                             border-radius:12px; padding:22px; margin-bottom:12px;
+                                             min-height:380px;">
+                <div style="text-align:center; padding:60px 20px; color:#8e8e93;">
+                    Đang tải câu hỏi...
+                </div>
+            </div>
+
+            <div style="background:white; border:1px solid #f0f0f0; border-radius:12px; padding:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <button id="btnPrev" onclick="goPrev()"
+                            style="padding:8px 14px; font-size:12.5px; background:white;
+                                   border:1px solid #e0e0e0; border-radius:8px; cursor:pointer;">
+                        ← Câu trước
+                    </button>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <input type="number" id="inputJump" placeholder="Đến câu..." min="1"
+                               style="width:90px; padding:6px 10px; font-size:12px;
+                                      border:1px solid #e0e0e0; border-radius:8px; text-align:center;" />
+                        <button onclick="goJump()"
+                                style="padding:7px 12px; font-size:12px; background:#f5f5f5;
+                                       border:1px solid #e0e0e0; border-radius:8px; cursor:pointer;">
+                            Đi đến
+                        </button>
+                    </div>
+                    <button id="btnNext" onclick="goNext()"
+                            style="padding:8px 14px; font-size:12.5px; background:#1c1c1e;
+                                   color:white; border:none; border-radius:8px; cursor:pointer;">
+                        Câu sau →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div style="background:white; border:1px solid #f0f0f0; border-radius:12px;
+                    padding:14px; height:fit-content; position:sticky; top:16px;">
+
+            <div style="margin-bottom:12px;">
+                <p style="font-size:12.5px; font-weight:600; margin:0 0 8px; color:#1c1c1e;" id="tieuDeSidebar">
+                    Danh sách câu
+                </p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:10px;">
+                    <span style="display:inline-flex; align-items:center; gap:3px; color:#8e8e93;">
+                        <span style="width:9px; height:9px; border-radius:2px; background:#1677ff;"></span> Đang xem
+                    </span>
+                    <span style="display:inline-flex; align-items:center; gap:3px; color:#8e8e93;">
+                        <span style="width:9px; height:9px; border-radius:2px; background:#f6ffed; border:1px solid #52c41a;"></span> Đúng
+                    </span>
+                    <span style="display:inline-flex; align-items:center; gap:3px; color:#8e8e93;">
+                        <span style="width:9px; height:9px; border-radius:2px; background:#fef2f2; border:1px solid #cf1322;"></span> Sai
+                    </span>
+                    <span style="display:inline-flex; align-items:center; gap:3px; color:#8e8e93;">
+                        <span style="width:9px; height:9px; border-radius:2px; background:#facc15; border:1.5px solid #ca8a04;"></span> Liệt
+                    </span>
+                </div>
+            </div>
+
+            <div id="gridCauHoi" style="display:grid; grid-template-columns:repeat(8, 1fr); gap:3px;
+                                        max-height:480px; overflow-y:auto;"></div>
+
+        </div>
+
+    </div>
+
+</div>
+@*<script src="~/Scripts/OnTapChuDeLamBai_User.js"></script>*@
+<script>
+
+    var MA_CHU_DE = @maChuDe;
+    var HANG = "@hang";
+
+    var state = {
+        danhSachCau: [],
+    chiTietCau: { },
+    currentIndex: 0,
+    daTraLoi: { }
+    };
+
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+    return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+    }
+
+document.addEventListener("DOMContentLoaded", function () {
+    loadDanhSachCau();
+});
+
+function loadDanhSachCau() {
+    var url = "/User/OnTapChuDe/LayCauHoiTheoChuDe?maChuDe=" + MA_CHU_DE + "&hang=" + HANG;
+    fetch(url)
+        .then(function (res) { return res.json(); })
+        .then(function (resp) {
+            if (!resp.success || !resp.data || resp.data.length === 0) {
+                showError("Chương này chưa có câu hỏi");
+                return;
+            }
+            state.danhSachCau = resp.data;
+            document.getElementById("metaInfo").innerText = "Tổng " + resp.total + " câu";
+            document.getElementById("tieuDeSidebar").innerText = resp.total + " câu trong chương";
+
+            var inp = document.getElementById("inputJump");
+            if (inp) inp.setAttribute("max", resp.total);
+
+            renderGrid();
+            showCauHoi(0);
+        })
+        .catch(function () { showError("Lỗi kết nối"); });
+}
+
+function showError(msg) {
+    document.getElementById("cauHoiContainer").innerHTML =
+        '<div style="text-align:center; padding:40px; color:#cf1322;">' +
+        escapeHtml(msg) + '</div>';
+}
+
+function renderGrid() {
+    var html = "";
+    state.danhSachCau.forEach(function (cau, index) {
+        var isCurrent = (index === state.currentIndex);
+        var trangThai = state.daTraLoi[index];
+        var laLiet = cau.LaCauDiemLiet === true;
+
+        var bg = "white", color = "#8e8e93", border = "1px solid #e0e0e0", weight = "normal", shadow = "";
+
+        if (laLiet) {
+            bg = "#fffbeb"; color = "#92400e"; border = "1.5px solid #facc15";
+        }
+
+        if (trangThai) {
+            if (trangThai.dung) {
+                bg = "#f6ffed"; color = "#52c41a"; border = "1px solid #52c41a";
+            } else {
+                bg = "#fef2f2"; color = "#cf1322"; border = "1px solid #cf1322";
+            }
+            weight = "600";
+        }
+
+        if (isCurrent) {
+            bg = "#1677ff"; color = "white"; border = "none"; weight = "700";
+            shadow = "box-shadow:0 0 0 1.5px white, 0 0 0 3px #1677ff;";
+        }
+
+        html += '<span onclick="showCauHoi(' + index + ')" '
+            + 'style="aspect-ratio:1; background:' + bg + '; color:' + color
+            + '; border:' + border + '; border-radius:4px; '
+            + 'display:flex; align-items:center; justify-content:center; '
+            + 'font-size:10px; font-weight:' + weight + '; cursor:pointer; ' + shadow + '">'
+            + (index + 1) + '</span>';
+    });
+    document.getElementById("gridCauHoi").innerHTML = html;
+
+    var soDaLam = Object.keys(state.daTraLoi).length;
+    var phanTram = state.danhSachCau.length > 0
+        ? Math.round((soDaLam / state.danhSachCau.length) * 100)
+        : 0;
+    document.getElementById("progressBar").style.width = phanTram + "%";
+    document.getElementById("progressText").innerText = phanTram + "%";
+}
+
+function showCauHoi(index) {
+    if (index < 0 || index >= state.danhSachCau.length) return;
+    state.currentIndex = index;
+
+    var cau = state.danhSachCau[index];
+
+    document.getElementById("btnPrev").disabled = (index === 0);
+    document.getElementById("btnNext").disabled = (index === state.danhSachCau.length - 1);
+    document.getElementById("btnPrev").style.opacity = (index === 0) ? "0.5" : "1";
+    document.getElementById("btnNext").style.opacity = (index === state.danhSachCau.length - 1) ? "0.5" : "1";
+
+    document.getElementById("cauHoiContainer").innerHTML =
+        '<div style="text-align:center; padding:40px; color:#8e8e93;">Đang tải...</div>';
+
+    if (state.chiTietCau[cau.MaCauHoi]) {
+        renderCauHoi(state.chiTietCau[cau.MaCauHoi]);
+        renderGrid();
+        return;
+    }
+
+    fetch("/User/OnTapChuDe/LayChiTietCauHoi?maCauHoi=" + cau.MaCauHoi)
+        .then(function (res) { return res.json(); })
+        .then(function (resp) {
+            if (!resp.success) { showError(resp.message || "Lỗi"); return; }
+            state.chiTietCau[cau.MaCauHoi] = resp;
+            renderCauHoi(resp);
+            renderGrid();
+        })
+        .catch(function () { showError("Lỗi kết nối"); });
+}
+
+function renderCauHoi(data) {
+    var cau = data.cauHoi;
+    var luaChon = data.luaChon || [];
+    var soThuTu = state.currentIndex + 1;
+    var trangThai = state.daTraLoi[state.currentIndex];
+    var daTraLoi = !!trangThai;
+
+    var html = "";
+
+    html += '<div style="display:flex; gap:10px; align-items:center; margin-bottom:12px; '
+        + 'padding-bottom:12px; border-bottom:1px solid #f0f0f0;">'
+        + '<span style="background:#1677ff; color:white; width:32px; height:32px; '
+        + 'border-radius:50%; display:flex; align-items:center; justify-content:center; '
+        + 'font-size:13px; font-weight:700;">' + soThuTu + '</span>'
+        + '<span style="font-size:12.5px; color:#8e8e93;">Câu ' + soThuTu + '/' + state.danhSachCau.length + '</span>';
+    if (cau.LaCauDiemLiet) {
+        html += '<span style="background:#fef3c7; color:#92400e; padding:3px 10px; '
+            + 'border-radius:6px; font-size:11px; font-weight:600;">⚠️ Câu điểm liệt</span>';
+    }
+    html += '</div>';
+
+    html += '<p style="font-size:15px; font-weight:500; margin:0 0 14px; '
+        + 'line-height:1.55; color:#1c1c1e;">' + escapeHtml(cau.NoiDung) + '</p>';
+
+    if (cau.HinhAnh) {
+        html += '<div style="background:#fafafa; border:1px dashed #e0e0e0; '
+            + 'border-radius:10px; padding:14px; margin-bottom:14px; text-align:center;">'
+            + '<img src="' + escapeHtml(cau.HinhAnh) + '" '
+            + 'style="max-width:100%; max-height:220px; border-radius:6px;" />'
+            + '</div>';
+    }
+
+    if (luaChon.length === 0) {
+        html += '<div style="color:#cf1322; font-style:italic;">Câu này chưa có lựa chọn</div>';
+    } else {
+        html += '<div>';
+        luaChon.forEach(function (o, i) {
+            var label = String.fromCharCode(65 + i);
+            var bg = "white", border = "1px solid #e0e0e0", circleBg = "#f5f5f5", circleColor = "#1c1c1e";
+            var icon = "";
+
+            if (daTraLoi) {
+                if (o.LaDapAnDung) {
+                    bg = "#f6ffed"; border = "1.5px solid #52c41a";
+                    circleBg = "#52c41a"; circleColor = "white";
+                    icon = ' ✓';
+                } else if (trangThai.maLuaChonDaChon === o.MaLuaChon) {
+                    bg = "#fef2f2"; border = "1.5px solid #cf1322";
+                    circleBg = "#cf1322"; circleColor = "white";
+                    icon = ' ✕';
+                }
+            }
+
+            html += '<div onclick="chonDapAn(' + o.MaLuaChon + ', ' + (o.LaDapAnDung ? 'true' : 'false') + ')" '
+                + 'style="background:' + bg + '; border:' + border + '; '
+                + 'border-radius:10px; padding:10px 14px; margin-bottom:6px; '
+                + 'display:flex; align-items:center; gap:10px; cursor:' + (daTraLoi ? 'default' : 'pointer') + '; '
+                + 'transition:all 0.2s;">'
+                + '<span style="width:24px; height:24px; border-radius:50%; '
+                + 'background:' + circleBg + '; color:' + circleColor + '; display:flex; '
+                + 'align-items:center; justify-content:center; font-size:12px; '
+                + 'font-weight:600; flex-shrink:0;">' + label + '</span>'
+                + '<span style="font-size:13.5px; color:#1c1c1e; flex:1;">'
+                + escapeHtml(o.NoiDung) + '</span>'
+                + (icon ? '<span style="font-weight:700;">' + icon + '</span>' : '')
+                + '</div>';
+        });
+        html += '</div>';
+    }
+
+    if (daTraLoi && cau.GiaiThich) {
+        html += '<div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:10px; '
+            + 'padding:12px 14px; margin-top:14px;">'
+            + '<p style="font-size:12px; font-weight:600; color:#0369a1; margin:0 0 4px;">💡 Giải thích:</p>'
+            + '<p style="font-size:13px; color:#1c1c1e; margin:0; line-height:1.5;">'
+            + escapeHtml(cau.GiaiThich) + '</p></div>';
+    }
+
+    document.getElementById("cauHoiContainer").innerHTML = html;
+}
+
+function chonDapAn(maLuaChon, laDapAnDung) {
+    if (state.daTraLoi[state.currentIndex]) return;
+
+    state.daTraLoi[state.currentIndex] = {
+        maLuaChonDaChon: maLuaChon,
+        dung: laDapAnDung
+    };
+
+    var cau = state.danhSachCau[state.currentIndex];
+    renderCauHoi(state.chiTietCau[cau.MaCauHoi]);
+    renderGrid();
+}
+
+function goPrev() { if (state.currentIndex > 0) showCauHoi(state.currentIndex - 1); }
+function goNext() { if (state.currentIndex < state.danhSachCau.length - 1) showCauHoi(state.currentIndex + 1); }
+
+function goJump() {
+    var n = parseInt(document.getElementById("inputJump").value);
+    if (!isNaN(n) && n >= 1 && n <= state.danhSachCau.length) {
+        showCauHoi(n - 1);
+        document.getElementById("inputJump").value = "";
+    }
+}
+
+document.addEventListener("keydown", function (e) {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowLeft") goPrev();
+    if (e.key === "ArrowRight") goNext();
+});
+
+</script>
